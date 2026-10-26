@@ -38,7 +38,7 @@ class LtiUserUsersTableTest extends TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
         $config = TableRegistry::exists('LtiUserUsers') ? [] : ['className' => 'App\Model\Table\LtiUserUsersTable'];
@@ -50,7 +50,7 @@ class LtiUserUsersTableTest extends TestCase
      *
      * @return void
      */
-    public function tearDown()
+    public function tearDown(): void
     {
         unset($this->LtiUserUsers);
 

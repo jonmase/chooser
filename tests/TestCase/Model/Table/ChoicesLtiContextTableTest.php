@@ -38,7 +38,7 @@ class ChoicesLtiContextTableTest extends TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
         $config = TableRegistry::exists('ChoicesLtiContext') ? [] : ['className' => 'App\Model\Table\ChoicesLtiContextTable'];
@@ -50,7 +50,7 @@ class ChoicesLtiContextTableTest extends TestCase
      *
      * @return void
      */
-    public function tearDown()
+    public function tearDown(): void
     {
         unset($this->ChoicesLtiContext);
 

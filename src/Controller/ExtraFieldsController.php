@@ -2,8 +2,8 @@
 namespace App\Controller;
 
 use App\Controller\AppController;
-use Cake\Network\Exception\ForbiddenException;
-use Cake\Network\Exception\InternalErrorException;
+use Cake\Http\Exception\ForbiddenException;
+use Cake\Http\Exception\InternalErrorException;
 
 /**
  * ExtraFields Controller
@@ -16,10 +16,10 @@ class ExtraFieldsController extends AppController
      * get method
      * Get the extra fields for a choice
      * 
-     * @return \Cake\Network\Response|null Sends success reponse message.
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Admin
-     * @throws \Cake\Network\Exception\InternalErrorException When save fails.
-     * @throws \Cake\Network\Exception\MethodNotAllowedException When invalid method is used.
+     * @return \Cake\Http\Response|null Sends success reponse message.
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Admin
+     * @throws \Cake\Http\Exception\InternalErrorException When save fails.
+     * @throws \Cake\Http\Exception\MethodNotAllowedException When invalid method is used.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When ExtraField record not found.
      */
     public function get() {
@@ -46,10 +46,10 @@ class ExtraFieldsController extends AppController
      * save method
      * Save an extra field to the option form
      * 
-     * @return \Cake\Network\Response|null Sends success reponse message.
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Admin
-     * @throws \Cake\Network\Exception\InternalErrorException When save fails.
-     * @throws \Cake\Network\Exception\MethodNotAllowedException When invalid method is used.
+     * @return \Cake\Http\Response|null Sends success reponse message.
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Admin
+     * @throws \Cake\Http\Exception\InternalErrorException When save fails.
+     * @throws \Cake\Http\Exception\MethodNotAllowedException When invalid method is used.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When ExtraField record not found.
      */
     public function save() {
@@ -66,7 +66,7 @@ class ExtraFieldsController extends AppController
             throw new ForbiddenException(__('Not permitted to edit users for this Choice.'));
         }
 
-        $data = $this->request->data;
+        $data = $this->request->getData();
         $data['choice_id'] = $choiceId;
         
         //Is an existing record being updated, i.e. is there an (extra_field_id) id in the data?
@@ -171,10 +171,10 @@ class ExtraFieldsController extends AppController
      * delete method
      * Delete an extra field from option form
      * 
-     * @return \Cake\Network\Response|null Sends success reponse message.
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Admin
-     * @throws \Cake\Network\Exception\InternalErrorException When delete fails.
-     * @throws \Cake\Network\Exception\MethodNotAllowedException When invalid method is used.
+     * @return \Cake\Http\Response|null Sends success reponse message.
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Admin
+     * @throws \Cake\Http\Exception\InternalErrorException When delete fails.
+     * @throws \Cake\Http\Exception\MethodNotAllowedException When invalid method is used.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When ExtraField record not found.
      */
     public function delete() {
@@ -191,7 +191,7 @@ class ExtraFieldsController extends AppController
             throw new ForbiddenException(__('Not permitted to delete extra field for this Choice.'));
         }
 
-        $extraFieldId = $this->request->data['id'];
+        $extraFieldId = $this->request->getData()['id'];
         $extraField = $this->ExtraFields->get($extraFieldId);
 
         if ($this->ExtraFields->delete($extraField)) {

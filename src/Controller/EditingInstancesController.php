@@ -2,8 +2,8 @@
 namespace App\Controller;
 
 use App\Controller\AppController;
-use Cake\Network\Exception\ForbiddenException;
-use Cake\Network\Exception\InternalErrorException;
+use Cake\Http\Exception\ForbiddenException;
+use Cake\Http\Exception\InternalErrorException;
 
 /**
  * EditingInstances Controller
@@ -16,8 +16,8 @@ class EditingInstancesController extends AppController
      * getActive method
      *
      * @param string|null $id Choosing Instance id.
-     * @return \Cake\Network\Response|null
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not a Viewer
+     * @return \Cake\Http\Response|null
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not a Viewer
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
     public function getActive()
@@ -39,10 +39,10 @@ class EditingInstancesController extends AppController
     /**
      * Save method
      *
-     * @return \Cake\Network\Response|void Redirects on successful add, renders view otherwise.
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Admin
-     * @throws \Cake\Network\Exception\InternalErrorException When save fails.
-     * @throws \Cake\Network\Exception\MethodNotAllowedException When invalid method is used.
+     * @return \Cake\Http\Response|void Redirects on successful add, renders view otherwise.
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Admin
+     * @throws \Cake\Http\Exception\InternalErrorException When save fails.
+     * @throws \Cake\Http\Exception\MethodNotAllowedException When invalid method is used.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When instance record not found.
      */
     public function save()
@@ -60,7 +60,7 @@ class EditingInstancesController extends AppController
         }
         
         //Process the data
-        $data = $this->EditingInstances->processForSave($this->request->data);
+        $data = $this->EditingInstances->processForSave($this->request->getData());
         $data['active'] = true;
         $data['choice_id'] = $choiceId;
         $data['student_defined'] = 0;
@@ -90,8 +90,8 @@ class EditingInstancesController extends AppController
      * View method
      *
      * @param string|null $id Editing Instance id.
-     * @return \Cake\Network\Response|null
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Admin
+     * @return \Cake\Http\Response|null
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Admin
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
     public function view()

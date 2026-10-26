@@ -50,7 +50,7 @@ class UserPermissionsTableTest extends TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
         $config = TableRegistry::exists('UserPermissions') ? [] : ['className' => 'App\Model\Table\UserPermissionsTable'];
@@ -62,7 +62,7 @@ class UserPermissionsTableTest extends TestCase
      *
      * @return void
      */
-    public function tearDown()
+    public function tearDown(): void
     {
         unset($this->UserPermissions);
 

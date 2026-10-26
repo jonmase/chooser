@@ -2,8 +2,8 @@
 namespace App\Controller;
 
 use App\Controller\AppController;
-use Cake\Network\Exception\ForbiddenException;
-use Cake\Network\Exception\InternalErrorException;
+use Cake\Http\Exception\ForbiddenException;
+use Cake\Http\Exception\InternalErrorException;
 
 /**
  * Selections Controller
@@ -54,12 +54,12 @@ class SelectionsController extends AppController
             throw new ForbiddenException(__('Not allowed to view this Choice.'));
         }
         
-        if(empty($this->request->data['selection_id']) || empty($this->request->data['instance_id'])) {
+        if(empty($this->request->getData()['selection_id']) || empty($this->request->getData()['instance_id'])) {
             throw new InternalErrorException(__('Error abandoning selection - missing instance or selection ID'));
         }
         
         //Get the selection
-        $selection = $this->Selections->get($this->request->data['selection_id']);
+        $selection = $this->Selections->get($this->request->getData()['selection_id']);
         
         //Make sure that this user is the owner of this selection
         if($selection->user_id !== $currentUserId)   {
@@ -76,7 +76,7 @@ class SelectionsController extends AppController
             $this->set('response', 'Selection changes abandoned');
             
             //Get what is now the current selection for this user
-            $instance = $this->Selections->ChoosingInstances->get($this->request->data['instance_id']); //Get the instance
+            $instance = $this->Selections->ChoosingInstances->get($this->request->getData()['instance_id']); //Get the instance
             $selections = $this->Selections->findByInstanceAndUser($instance['id'], $this->Auth->user('id'));   //Get all of the unarchived selections for this user
             
             if(!empty($selections)) {
@@ -104,7 +104,7 @@ class SelectionsController extends AppController
     /**
      * Save method
      *
-     * @return \Cake\Network\Response|void Redirects on successful add, renders view otherwise.
+     * @return \Cake\Http\Response|void Redirects on successful add, renders view otherwise.
      */
     public function save()
     {
@@ -122,15 +122,15 @@ class SelectionsController extends AppController
         }
         
         //Make sure there is an instance ID
-        if(empty($this->request->data['selection']['choosing_instance_id'])) {
+        if(empty($this->request->getData()['selection']['choosing_instance_id'])) {
             throw new InternalErrorException(__('Problem with saving selection - missing instance ID'));
         }
         
         //Get the instance, with the user's existing (unarchived) selection for this instance, if there is one
-        //$instance = $this->Selections->ChoosingInstances->getWithSelection($this->request->data['choosing_instance_id'], $this->request->data['selection']['id'], $this->Auth->user('id'));
-        $instance = $this->Selections->ChoosingInstances->get($this->request->data['selection']['choosing_instance_id']);
+        //$instance = $this->Selections->ChoosingInstances->getWithSelection($this->request->getData()['choosing_instance_id'], $this->request->getData()['selection']['id'], $this->Auth->user('id'));
+        $instance = $this->Selections->ChoosingInstances->get($this->request->getData()['selection']['choosing_instance_id']);
         
-        $selection = $this->Selections->processForSave($this->request->data, $this->Auth->user('id'));
+        $selection = $this->Selections->processForSave($this->request->getData(), $this->Auth->user('id'));
         //pr($selection);
         //exit;
         if ($this->Selections->save($selection, ['strategy' => 'replace'])) {

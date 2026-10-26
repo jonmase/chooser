@@ -64,7 +64,7 @@ class ShortlistedOptionsTableTest extends TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
         $config = TableRegistry::exists('ShortlistedOptions') ? [] : ['className' => 'App\Model\Table\ShortlistedOptionsTable'];
@@ -76,7 +76,7 @@ class ShortlistedOptionsTableTest extends TestCase
      *
      * @return void
      */
-    public function tearDown()
+    public function tearDown(): void
     {
         unset($this->ShortlistedOptions);
 

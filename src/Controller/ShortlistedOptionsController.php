@@ -2,8 +2,8 @@
 namespace App\Controller;
 
 use App\Controller\AppController;
-use Cake\Network\Exception\ForbiddenException;
-use Cake\Network\Exception\InternalErrorException;
+use Cake\Http\Exception\ForbiddenException;
+use Cake\Http\Exception\InternalErrorException;
 
 /**
  * ShortlistedOptions Controller
@@ -15,10 +15,10 @@ class ShortlistedOptionsController extends AppController
     /**
      * Favourite method
      *
-     * @return \Cake\Network\Response|void Redirects on successful add, renders view otherwise.
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not a Viewer
-	 * @throws \Cake\Network\Exception\InternalErrorException When save fails.
-     * @throws \Cake\Network\Exception\MethodNotAllowedException When invalid method is used.
+     * @return \Cake\Http\Response|void Redirects on successful add, renders view otherwise.
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not a Viewer
+	 * @throws \Cake\Http\Exception\InternalErrorException When save fails.
+     * @throws \Cake\Http\Exception\MethodNotAllowedException When invalid method is used.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When instance record not found.
      */
     public function favourite($action = 'add', $instanceId = null, $choicesOptionId = null)

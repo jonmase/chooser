@@ -29,7 +29,7 @@ class ChoosingInstancesTable extends Table
      * @param array $config The configuration for the Table.
      * @return void
      */
-    public function initialize(array $config)
+    public function initialize(array $config): void
     {
         parent::initialize($config);
 
@@ -71,7 +71,7 @@ class ChoosingInstancesTable extends Table
      * @param \Cake\Validation\Validator $validator Validator instance.
      * @return \Cake\Validation\Validator
      */
-    public function validationDefault(Validator $validator)
+    public function validationDefault(Validator $validator): \Cake\Validation\Validator
     {
         $validator
             ->integer('id')
@@ -245,7 +245,7 @@ class ChoosingInstancesTable extends Table
      * @param \Cake\ORM\RulesChecker $rules The rules object to be modified.
      * @return \Cake\ORM\RulesChecker
      */
-    public function buildRules(RulesChecker $rules)
+    public function buildRules(RulesChecker $rules): \Cake\ORM\RulesChecker
     {
         $rules->add($rules->existsIn(['choice_id'], 'Choices'));
         return $rules;
@@ -310,7 +310,6 @@ class ChoosingInstancesTable extends Table
                         ->select(['id', 'choosing_instance_id', 'user_id', 'confirmed', 'archived'])
                         ->where([
                             'Selections.user_id' => $userId,
-                            //'Selections.confirmed' => filter_var($this->request->data['confirmed'], FILTER_VALIDATE_BOOLEAN),
                             'Selections.archived' => false
                         ]);
                 }

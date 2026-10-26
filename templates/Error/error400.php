@@ -8,7 +8,7 @@ if (Configure::read('debug')):
     $this->layout = 'dev_error';
 
     $this->assign('title', $message);
-    $this->assign('templateName', 'error500.ctp');
+    $this->assign('templateName', 'error400.php');
 
     $this->start('file');
 ?>
@@ -22,13 +22,8 @@ if (Configure::read('debug')):
         <strong>SQL Query Params: </strong>
         <?= Debugger::dump($error->params) ?>
 <?php endif; ?>
-<?php if ($error instanceof Error) : ?>
-        <strong>Error in: </strong>
-        <?= sprintf('%s, line %s', str_replace(ROOT, 'ROOT', $error->getFile()), $error->getLine()) ?>
-<?php endif; ?>
+<?= $this->element('auto_table_warning') ?>
 <?php
-    echo $this->element('auto_table_warning');
-
     if (extension_loaded('xdebug')):
         xdebug_print_function_stack();
     endif;
@@ -36,8 +31,7 @@ if (Configure::read('debug')):
     $this->end();
 endif;
 ?>
-<h2><?= __d('cake', 'An Internal Error Has Occurred') ?></h2>
-<p class="error">
-    <strong><?= __d('cake', 'Error') ?>: </strong>
-    <?= h($message) ?>
-</p>
+<h1><?= h($message) ?></h1>
+<p>You have probably got to this page because your session has timed out, or because you tried to access Chooser directly, rather than coming through <?= $this->element('vleLink'); ?>.</p>
+<p>To access Chooser, please go to <?= $this->element('vleLink'); ?>.</p>
+<p>If you have any further problems accessing or using Chooser, please <?= $this->element('contactSupport'); ?>.</p>

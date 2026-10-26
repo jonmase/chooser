@@ -52,7 +52,7 @@ class ExtraFieldsTableTest extends TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
         $config = TableRegistry::exists('ExtraFields') ? [] : ['className' => 'App\Model\Table\ExtraFieldsTable'];
@@ -64,7 +64,7 @@ class ExtraFieldsTableTest extends TestCase
      *
      * @return void
      */
-    public function tearDown()
+    public function tearDown(): void
     {
         unset($this->ExtraFields);
 

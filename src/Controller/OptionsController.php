@@ -2,8 +2,8 @@
 namespace App\Controller;
 
 use App\Controller\AppController;
-use Cake\Network\Exception\ForbiddenException;
-use Cake\Network\Exception\InternalErrorException;
+use Cake\Http\Exception\ForbiddenException;
+use Cake\Http\Exception\InternalErrorException;
 use Cake\I18n\Time;
 
 /**
@@ -16,8 +16,8 @@ class OptionsController extends AppController
     /**
      * getOptions method
      *
-     * @return \Cake\Network\Response|null
-     * @throws \Cake\Network\Exception\ForbiddenException If user does not have correct permissions for the action
+     * @return \Cake\Http\Response|null
+     * @throws \Cake\Http\Exception\ForbiddenException If user does not have correct permissions for the action
      */
     public function getOptions($action = 'view', $role = null)
     {
@@ -57,8 +57,8 @@ class OptionsController extends AppController
     /**
      * Index method
      *
-     * @return \Cake\Network\Response|null
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not Editor
+     * @return \Cake\Http\Response|null
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not Editor
      * @throws \Cake\Datasource\Exception\RecordNotFoundException If Choice is not found.
      */
     public function index($action = 'view')
@@ -166,10 +166,10 @@ class OptionsController extends AppController
      * status method
      * Change the status (publish, approve or delete) an option
      *
-     * @return \Cake\Network\Response|null
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Editor, or cannot edit this option
-	 * @throws \Cake\Network\Exception\InternalErrorException When save fails.
-     * @throws \Cake\Network\Exception\MethodNotAllowedException When invalid method is used.
+     * @return \Cake\Http\Response|null
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Editor, or cannot edit this option
+	 * @throws \Cake\Http\Exception\InternalErrorException When save fails.
+     * @throws \Cake\Http\Exception\MethodNotAllowedException When invalid method is used.
      */
     public function status() {
         $this->request->allowMethod(['patch', 'post', 'put']);
@@ -185,8 +185,8 @@ class OptionsController extends AppController
         $isAdmin = $this->Options->ChoicesOptions->Choices->ChoicesUsers->isAdmin($choiceId, $currentUserId, $tool);
         
         //Make sure an option has been specified
-        if(!empty($this->request->data['action']) && !empty($this->request->data['choices_option_id']) && isset($this->request->data['status'])) {
-            $action = $this->request->data['action'];
+        if(!empty($this->request->getData()['action']) && !empty($this->request->getData()['choices_option_id']) && isset($this->request->getData()['status'])) {
+            $action = $this->request->getData()['action'];
             
             //Make sure user has correct permissions for action, and editing/approving is open
             if(!$isAdmin) { //Admins can do anything at any time
@@ -209,9 +209,9 @@ class OptionsController extends AppController
                 }
             }
             
-            $status = filter_var($this->request->data['status'], FILTER_VALIDATE_BOOLEAN);
+            $status = filter_var($this->request->getData()['status'], FILTER_VALIDATE_BOOLEAN);
             
-            $choicesOption = $this->Options->ChoicesOptions->get($this->request->data['choices_option_id']);    //Get the choices option
+            $choicesOption = $this->Options->ChoicesOptions->get($this->request->getData()['choices_option_id']);    //Get the choices option
             //pr($choicesOption); exit;
             
             //Create copy of the option to save as the revision, removing ID, setting revision_parent and making it new
@@ -283,7 +283,7 @@ class OptionsController extends AppController
             if($action === 'approve') {
                 //If rejecting, add comments to the choicesOption (if blank, will save empty string, to indicate rejection without comments, as opposed to null, which indicates no rejection)
                 if(!$status) {
-                    $choicesOption['approver_comments'] = $this->request->data['comments'];
+                    $choicesOption['approver_comments'] = $this->request->getData()['comments'];
                 }
                 //Otherwise, if approving, set comments to null
                 else {
@@ -314,14 +314,15 @@ class OptionsController extends AppController
     /**
      * save method
      *
-     * @return \Cake\Network\Response|null
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Editor, or cannot edit this option
-	 * @throws \Cake\Network\Exception\InternalErrorException When save fails.
-     * @throws \Cake\Network\Exception\MethodNotAllowedException When invalid method is used.
+     * @return \Cake\Http\Response|null
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Editor, or cannot edit this option
+	 * @throws \Cake\Http\Exception\InternalErrorException When save fails.
+     * @throws \Cake\Http\Exception\MethodNotAllowedException When invalid method is used.
      */
     public function save() {
         $this->request->allowMethod(['patch', 'post', 'put']);
         $this->viewBuilder()->layout('ajax');
+        $requestData = $this->request->getData();
         
         //Make sure the user is an editor for this Choice
         $choiceId = $this->SessionData->getChoiceId();
@@ -344,22 +345,22 @@ class OptionsController extends AppController
             }
         }
             
-        //pr($this->request->data);
+        //pr($requestData);
         $choicesOptionsToSave = [];
         
         //If a choices_option_id has been specified, find the option that is being edited
-        if(!empty($this->request->data['choices_option_id'])) {
+        if(!empty($requestData['choices_option_id'])) {
             //Get the option from its choices_option_id,  ensuring the choicesOption record is for this choice
             $choicesOptionsQuery = $this->Options->ChoicesOptions->find('all', [
                 'conditions' => [
-                    'ChoicesOptions.id' => $this->request->data['choices_option_id'],
+                    'ChoicesOptions.id' => $requestData['choices_option_id'],
                     'ChoicesOptions.choice_id' => $choiceId,
                 ],
                 'contain' => [
                     'Options',
                 ]
             ]);
-            unset($this->request->data['choices_option_id']);
+            unset($requestData['choices_option_id']);
             
             //If there is no result at this point, there is no matching choicesOption record
             if($choicesOptionsQuery->isEmpty()) {
@@ -392,7 +393,7 @@ class OptionsController extends AppController
             $originalChoicesOption = null;
         }
         
-        $choicesOptionsToSave[] = $this->Options->processForSave($choiceId, $currentUserId, $this->request->data, $originalChoicesOption, $isApprover);
+        $choicesOptionsToSave[] = $this->Options->processForSave($choiceId, $currentUserId, $requestData, $originalChoicesOption, $isApprover);
 
         //pr($choicesOptionsToSave);
         //exit;

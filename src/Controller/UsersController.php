@@ -2,9 +2,9 @@
 namespace App\Controller;
 
 use App\Controller\AppController;
-use Cake\Network\Exception\ForbiddenException;
-use Cake\Network\Exception\InternalErrorException;
-use Cake\Network\Exception\NotFoundException;
+use Cake\Http\Exception\ForbiddenException;
+use Cake\Http\Exception\InternalErrorException;
+use Cake\Http\Exception\NotFoundException;
 
 /**
  * Users Controller
@@ -17,7 +17,7 @@ class UsersController extends AppController
      * Forbidden method
      *
      * @return void
-     * @throws \Cake\Network\Exception\ForbiddenException
+     * @throws \Cake\Http\Exception\ForbiddenException
      */
     public function forbidden()
     {
@@ -27,10 +27,10 @@ class UsersController extends AppController
     /**
      * get method
      * 
-     * @return \Cake\Network\Response|null Sends success reponse message.
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Admin
-     * @throws \Cake\Network\Exception\InternalErrorException When save fails.
-     * @throws \Cake\Network\Exception\MethodNotAllowedException When invalid method is used.
+     * @return \Cake\Http\Response|null Sends success reponse message.
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Admin
+     * @throws \Cake\Http\Exception\InternalErrorException When save fails.
+     * @throws \Cake\Http\Exception\MethodNotAllowedException When invalid method is used.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When Users or Choices record not found.
      */
     public function get()
@@ -39,14 +39,14 @@ class UsersController extends AppController
         $choiceId = $this->SessionData->getChoiceId();
         $currentUserId = $this->Auth->user('id');
         $tool = $this->SessionData->getLtiTool();
-        
+
         $isAdmin = $this->Users->ChoicesUsers->isAdmin($choiceId, $currentUserId, $tool);
         if(empty($isAdmin)) {
             throw new ForbiddenException(__('Not permitted to view users for this Choice.'));
         }
-        
+
         $users = $this->Users->getForChoice($choiceId, $currentUserId);
-        
+
         $this->set(compact('users'));
         $this->set('_serialize', ['users']);
        // pr($users);
@@ -57,8 +57,8 @@ class UsersController extends AppController
      * index method
      * Displays, and allows editing of, additional roles for this Choice 
      *
-     * @return \Cake\Network\Response|null
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Admin
+     * @return \Cake\Http\Response|null
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Admin
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When choice record not found.
      */
     public function index()
@@ -99,10 +99,10 @@ class UsersController extends AppController
     /**
      * roleSettings method
      * 
-     * @return \Cake\Network\Response|null Sends success reponse message.
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Admin
-     * @throws \Cake\Network\Exception\InternalErrorException When save fails.
-     * @throws \Cake\Network\Exception\MethodNotAllowedException When invalid method is used.
+     * @return \Cake\Http\Response|null Sends success reponse message.
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Admin
+     * @throws \Cake\Http\Exception\InternalErrorException When save fails.
+     * @throws \Cake\Http\Exception\MethodNotAllowedException When invalid method is used.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When choice record not found.
      */
     public function roleSettings()
@@ -125,14 +125,14 @@ class UsersController extends AppController
         $data = [];
         
         //Set the notify value
-        if(isset($this->request->data['notify'])) {
-            $data['notify_additional_permissions'] = filter_var($this->request->data['notify'], FILTER_VALIDATE_BOOLEAN);
+        if(isset($this->request->getData()['notify'])) {
+            $data['notify_additional_permissions'] = filter_var($this->request->getData()['notify'], FILTER_VALIDATE_BOOLEAN);
         }
         
         //Set the default roles value
         $defaultRoles = [];
-        if(isset($this->request->data['defaultRoles'])) {
-            foreach($this->request->data['defaultRoles'] as $role => $default) {
+        if(isset($this->request->getData()['defaultRoles'])) {
+            foreach($this->request->getData()['defaultRoles'] as $role => $default) {
                 if(filter_var($default, FILTER_VALIDATE_BOOLEAN)) {
                     $defaultRoles[] = trim($role);
                 }
@@ -153,10 +153,10 @@ class UsersController extends AppController
     /**
      * add method
      * 
-     * @return \Cake\Network\Response|null Sends success reponse message.
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Admin
-     * @throws \Cake\Network\Exception\InternalErrorException When save fails.
-     * @throws \Cake\Network\Exception\MethodNotAllowedException When invalid method is used.
+     * @return \Cake\Http\Response|null Sends success reponse message.
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Admin
+     * @throws \Cake\Http\Exception\InternalErrorException When save fails.
+     * @throws \Cake\Http\Exception\MethodNotAllowedException When invalid method is used.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When Users or Choices record not found.
      */
     public function add()
@@ -177,7 +177,7 @@ class UsersController extends AppController
         //Make sure some roles have been selected, and otherwise delete the users
         $rolesToSave = [];
         //Use the first user - all user will have the same roles
-        foreach($this->request->data['users'][0]['roles'] as $role => $value) {
+        foreach($this->request->getData()['users'][0]['roles'] as $role => $value) {
             if(filter_var($value, FILTER_VALIDATE_BOOLEAN)) {
                 $rolesToSave[] = $role;
             }
@@ -187,7 +187,7 @@ class UsersController extends AppController
         }
         else {
             $users = [];
-            foreach($this->request->data['users'] as $userData) {
+            foreach($this->request->getData()['users'] as $userData) {
                 //If user ID is not set in the data (it can be set to false), User has not yet been searched for
                 if(!isset($userData['id'])) {
                     $user = $this->Users->findByUsernameThenEmail($userData['username']);
@@ -245,7 +245,7 @@ class UsersController extends AppController
                 $users[] = $user;
             }
 
-            //$user->_joinData->notify_additional_permissions = $this->request->data['notify'];
+            //$user->_joinData->notify_additional_permissions = $this->request->getData()['notify'];
             
             //pr($users); exit;
             if ($this->Users->saveMany($users)) {
@@ -265,10 +265,10 @@ class UsersController extends AppController
     /**
      * delete method
      * 
-     * @return \Cake\Network\Response|null Sends success reponse message.
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Admin
-     * @throws \Cake\Network\Exception\InternalErrorException When save fails.
-     * @throws \Cake\Network\Exception\MethodNotAllowedException When invalid method is used.
+     * @return \Cake\Http\Response|null Sends success reponse message.
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Admin
+     * @throws \Cake\Http\Exception\InternalErrorException When save fails.
+     * @throws \Cake\Http\Exception\MethodNotAllowedException When invalid method is used.
      */
     public function delete()
     {
@@ -285,8 +285,8 @@ class UsersController extends AppController
             throw new ForbiddenException(__('Not permitted to remove user permissions for this Choice.'));
         }
 
-        //Delete all the users given by ID in $this->request->data['users']
-        if ($this->Users->ChoicesUsers->deleteAll(['user_id IN' => $this->request->data['users'], 'choice_id' => $choiceId])) {
+        //Delete all the users given by ID in $this->request->getData()['users']
+        if ($this->Users->ChoicesUsers->deleteAll(['user_id IN' => $this->request->getData()['users'], 'choice_id' => $choiceId])) {
             //Get the updated users list and return it
             $users = $this->Users->getForChoice($choiceId, $currentUserId);
             $this->set(compact('users'));
@@ -301,9 +301,9 @@ class UsersController extends AppController
     /**
      * edit method
      * 
-     * @return \Cake\Network\Response|null Sends success reponse message.
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Admin
-     * @throws \Cake\Network\Exception\MethodNotAllowedException When invalid method is used.
+     * @return \Cake\Http\Response|null Sends success reponse message.
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Admin
+     * @throws \Cake\Http\Exception\MethodNotAllowedException When invalid method is used.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When Choice record not found.
      */
     /*public function edit()
@@ -327,7 +327,7 @@ class UsersController extends AppController
         //Set the roles
         $roles = [];
         $noRoles = true;    //Test whether there are any additional roles
-        foreach($this->request->data['editRoles'] as $role => $value) {
+        foreach($this->request->getData()['editRoles'] as $role => $value) {
             $boolValue = filter_var($value, FILTER_VALIDATE_BOOLEAN);
             $roles[$role] = $boolValue;
             if($boolValue) { $noRoles = false; }
@@ -338,7 +338,7 @@ class UsersController extends AppController
         $deletedUsers = [];
         $failedUsers = [];
         
-        foreach($this->request->data['users'] as $userId) { //Loop through the submitted users
+        foreach($this->request->getData()['users'] as $userId) { //Loop through the submitted users
             $userId += 0;   //Make sure userId is integer
             
             //Get the ChoicesUsers record for this choice/user
@@ -403,9 +403,9 @@ class UsersController extends AppController
      * Searches for a user, firstly by username then by email address
      * 
      * @param string searchValue Username/email address to search for
-     * @return \Cake\Network\Response|null Returns user record
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Admin
-     * @throws \Cake\Network\Exception\InternalErrorException When save fails.
+     * @return \Cake\Http\Response|null Returns user record
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Admin
+     * @throws \Cake\Http\Exception\InternalErrorException When save fails.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When user not found.
      */
     public function findUser($searchValue = null) {

@@ -64,7 +64,7 @@ class EditorPreferencesTableTest extends TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
         $config = TableRegistry::exists('EditorPreferences') ? [] : ['className' => 'App\Model\Table\EditorPreferencesTable'];
@@ -76,7 +76,7 @@ class EditorPreferencesTableTest extends TestCase
      *
      * @return void
      */
-    public function tearDown()
+    public function tearDown(): void
     {
         unset($this->EditorPreferences);
 

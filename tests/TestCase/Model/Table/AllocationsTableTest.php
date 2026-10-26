@@ -64,7 +64,7 @@ class AllocationsTableTest extends TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
         $config = TableRegistry::exists('Allocations') ? [] : ['className' => 'App\Model\Table\AllocationsTable'];
@@ -76,7 +76,7 @@ class AllocationsTableTest extends TestCase
      *
      * @return void
      */
-    public function tearDown()
+    public function tearDown(): void
     {
         unset($this->Allocations);
 

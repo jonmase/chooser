@@ -64,7 +64,7 @@ class StudentPreferenceCategoriesTableTest extends TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
         $config = TableRegistry::exists('StudentPreferenceCategories') ? [] : ['className' => 'App\Model\Table\StudentPreferenceCategoriesTable'];
@@ -76,7 +76,7 @@ class StudentPreferenceCategoriesTableTest extends TestCase
      *
      * @return void
      */
-    public function tearDown()
+    public function tearDown(): void
     {
         unset($this->StudentPreferenceCategories);
 

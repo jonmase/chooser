@@ -18,9 +18,8 @@
  * @license       http://www.opensource.org/licenses/mit-license.php MIT License
  */
 
-use Cake\Core\Plugin;
+use Cake\Routing\Route\DashedRoute;
 use Cake\Routing\RouteBuilder;
-use Cake\Routing\Router;
 
 /**
  * The default class to use for all routes
@@ -40,15 +39,14 @@ use Cake\Routing\Router;
  * `:action` markers.
  *
  */
-Router::defaultRouteClass('DashedRoute');
-
-Router::extensions(['json']);
-
-Router::scope('/', function (RouteBuilder $routes) {
+return function (RouteBuilder $routes): void {
+    $routes->setRouteClass(DashedRoute::class);
+    $routes->setExtensions(['json']);
+    $routes->scope('/', function (RouteBuilder $routes): void {
     /**
      * Here, we are connecting '/' (base path) to a controller called 'Pages',
      * its action called 'display', and we pass a param to select the view file
-     * to use (in this case, src/Template/Pages/home.ctp)...
+     * to use (in this case, templates/Pages/home.php)...
      */
     $routes->connect('/', ['controller' => 'Pages', 'action' => 'display', 'home']);
     $routes->connect('/maintenance', ['controller' => 'Pages', 'action' => 'display', 'maintenance']);
@@ -85,11 +83,6 @@ Router::scope('/', function (RouteBuilder $routes) {
      * You can remove these routes once you've connected the
      * routes you want in your application.
      */
-    $routes->fallbacks('DashedRoute');
-});
-
-/**
- * Load all plugin routes.  See the Plugin documentation on
- * how to customize the loading of plugin routes.
- */
-Plugin::routes();
+        $routes->fallbacks();
+    });
+};

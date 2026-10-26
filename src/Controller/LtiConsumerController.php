@@ -4,9 +4,8 @@ namespace App\Controller;
 use App\Controller\AppController;
 use App\Controller\Entity;
 use Cake\Datasource\ConnectionManager;
-use Cake\Network\Exception\ForbiddenException;
-use Cake\Network\Exception\InternalErrorException;
-use Cake\Event\Event;
+use Cake\Http\Exception\ForbiddenException;
+use Cake\Http\Exception\InternalErrorException;
 use Cake\Log\Log;
 
 /**
@@ -25,14 +24,14 @@ class LtiConsumerController extends AppController
      *
      * @return void
      */
-    public function initialize()
+    public function initialize(): void
     {
         parent::initialize();
 
         $this->loadComponent('Redirection');
     }
 
-	public function beforeFilter(Event $event) {
+	public function beforeFilter(\Cake\Event\EventInterface $event) {
         parent::beforeFilter($event);
 		$this->Auth->allow('launch');
 	}
@@ -42,9 +41,9 @@ class LtiConsumerController extends AppController
      *
      * Verifies LTI Launch, processes user information and then redirects appropriately
      *
-     * @return \Cake\Network\Response|void Redirects to Choice view (if Choice is linked) or Choice link action
-     * @throws \Cake\Network\Exception\ForbiddenException When not an LTI request, LTI request fails, or no choice and user does not have config permissions.
-     * @throws \Cake\Network\Exception\InternalErrorException When user cannot be saved.
+     * @return \Cake\Http\Response|void Redirects to Choice view (if Choice is linked) or Choice link action
+     * @throws \Cake\Http\Exception\ForbiddenException When not an LTI request, LTI request fails, or no choice and user does not have config permissions.
+     * @throws \Cake\Http\Exception\InternalErrorException When user cannot be saved.
      * @throws \Cake\Datasource\Exception\MethodNotAllowedException When invalid method is used.
      */
     public function launch() {

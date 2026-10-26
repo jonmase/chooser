@@ -2,8 +2,8 @@
 namespace App\Controller;
 
 use App\Controller\AppController;
-use Cake\Network\Exception\ForbiddenException;
-use Cake\Network\Exception\InternalErrorException;
+use Cake\Http\Exception\ForbiddenException;
+use Cake\Http\Exception\InternalErrorException;
 
 /**
  * Choices Controller
@@ -21,7 +21,7 @@ class ChoicesController extends AppController
      *
      * @return void
      */
-    public function initialize()
+    public function initialize(): void
     {
         parent::initialize();
 
@@ -33,8 +33,8 @@ class ChoicesController extends AppController
      * Displays the Choices available to the current user (i.e. those they have admin rights over)
      * User can choose an available Choice (which then uses link method), create a new one
      * 
-     * @return \Cake\Network\Response|null
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not Staff or Admin
+     * @return \Cake\Http\Response|null
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not Staff or Admin
      */
     public function add()
     {
@@ -55,7 +55,7 @@ class ChoicesController extends AppController
       
         //If request is post, process the posted data
         if ($this->request->is('post')) {
-            $data = $this->request->data;
+            $data = $this->request->getData();
             //$data['private'] = (isset($data['indirect_access']) && $data['indirect_access'] === 'on')?false:true;
             
             //Associate the new Choice with the current user, with Admin permissions
@@ -99,7 +99,7 @@ class ChoicesController extends AppController
      * Dashboard method
      * Displays Choice management options that are available to this user
      *
-     * @return \Cake\Network\Response|null
+     * @return \Cake\Http\Response|null
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When choice record not found.
      */
     public function dashboard()
@@ -126,8 +126,8 @@ class ChoicesController extends AppController
      * form method
      * Create the options form for the Choice
      * 
-     * @return \Cake\Network\Response|null
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Admin
+     * @return \Cake\Http\Response|null
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Admin
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When choice record not found.
      */
     public function form() {
@@ -154,10 +154,10 @@ class ChoicesController extends AppController
      * Save the settings for the defaults option form fields
      * 
      * @param string|null $id Choice id.
-     * @return \Cake\Network\Response|null Sends success reponse message.
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Admin
-     * @throws \Cake\Network\Exception\InternalErrorException When save fails.
-     * @throws \Cake\Network\Exception\MethodNotAllowedException When invalid method is used.
+     * @return \Cake\Http\Response|null Sends success reponse message.
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Admin
+     * @throws \Cake\Http\Exception\InternalErrorException When save fails.
+     * @throws \Cake\Http\Exception\MethodNotAllowedException When invalid method is used.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When choice record not found.
      */
     public function formDefaults() {
@@ -175,7 +175,7 @@ class ChoicesController extends AppController
 
         $choice = $this->Choices->get($choiceId);
         
-        foreach($this->request->data as $field => $value) {
+        foreach($this->request->getData() as $field => $value) {
             $choice['use_' . $field] = filter_var($value, FILTER_VALIDATE_BOOLEAN);
         }
         
@@ -191,8 +191,8 @@ class ChoicesController extends AppController
      * Link method
      * Link a Choice to the LTI Context
      * 
-     * @return \Cake\Network\Response|null
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not Staff or Admin
+     * @return \Cake\Http\Response|null
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not Staff or Admin
      */
     public function link()
     {
@@ -214,7 +214,7 @@ class ChoicesController extends AppController
             $data = [
                 'lti_consumer_key' => $tool->consumer->getKey(),
                 'lti_context_id' => $tool->context->getId(),
-                'choice_id' => $this->request->data['choice'],
+                'choice_id' => $this->request->getData()['choice'],
             ];
 
             //Hydrate the Choice
@@ -239,8 +239,8 @@ class ChoicesController extends AppController
      * Reset method
      * Resets the editing and choosing settings, archives results, optionally unpublishes options
      *
-     * @return \Cake\Network\Response|null
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Admin
+     * @return \Cake\Http\Response|null
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Admin
      * @throws \Cake\Datasource\Exception\InternalErrorException When save fails
      */
     public function reset()
@@ -261,11 +261,11 @@ class ChoicesController extends AppController
             $this->viewBuilder()->layout('ajax');   //Use ajax layout
             
             //Get the boolean values from the posted data
-            //$unpublishOptions = filter_var($this->request->data['unpublish'], FILTER_VALIDATE_BOOLEAN);
+            //$unpublishOptions = filter_var($this->request->getData()['unpublish'], FILTER_VALIDATE_BOOLEAN);
             $unpublishOptions = false;
-            $keepEditingSettings = filter_var($this->request->data['editing'], FILTER_VALIDATE_BOOLEAN);
-            $keepChoosingSettings = filter_var($this->request->data['choosing'], FILTER_VALIDATE_BOOLEAN);
-            $keepRules = filter_var($this->request->data['rules'], FILTER_VALIDATE_BOOLEAN);
+            $keepEditingSettings = filter_var($this->request->getData()['editing'], FILTER_VALIDATE_BOOLEAN);
+            $keepChoosingSettings = filter_var($this->request->getData()['choosing'], FILTER_VALIDATE_BOOLEAN);
+            $keepRules = filter_var($this->request->getData()['rules'], FILTER_VALIDATE_BOOLEAN);
             
             //Archive the editing instance
             $editingInstancesToSave = $this->Choices->EditingInstances->reset($choiceId, $keepEditingSettings);

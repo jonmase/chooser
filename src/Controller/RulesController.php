@@ -2,8 +2,8 @@
 namespace App\Controller;
 
 use App\Controller\AppController;
-use Cake\Network\Exception\ForbiddenException;
-use Cake\Network\Exception\InternalErrorException;
+use Cake\Http\Exception\ForbiddenException;
+use Cake\Http\Exception\InternalErrorException;
 
 /**
  * Rules Controller
@@ -15,8 +15,8 @@ class RulesController extends AppController
     /**
      * Get method
      * Return the rules for a choice
-     * @return \Cake\Network\Response|null
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Admin
+     * @return \Cake\Http\Response|null
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Admin
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When Rules record not found.
      */
      //Now do this as part of getting instance
@@ -45,10 +45,10 @@ class RulesController extends AppController
     /**
      * Save method
      *
-     * @return \Cake\Network\Response|void Redirects on successful add, renders view otherwise.
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Admin
-     * @throws \Cake\Network\Exception\InternalErrorException When save fails.
-     * @throws \Cake\Network\Exception\MethodNotAllowedException When invalid method is used.
+     * @return \Cake\Http\Response|void Redirects on successful add, renders view otherwise.
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Admin
+     * @throws \Cake\Http\Exception\InternalErrorException When save fails.
+     * @throws \Cake\Http\Exception\MethodNotAllowedException When invalid method is used.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When Rules record not found.
      */
     public function save($instanceId = null)
@@ -64,7 +64,7 @@ class RulesController extends AppController
             throw new ForbiddenException(__('Not permitted to edit users for this Choice.'));
         }
         
-        $data = $this->request->data;
+        $data = $this->request->getData();
         $data['hard'] = filter_var($data['hard'], FILTER_VALIDATE_BOOLEAN);
         
         if(!empty($data['id'])) {
@@ -92,10 +92,10 @@ class RulesController extends AppController
     /**
      * Delete method
      *
-     * @return \Cake\Network\Response|void Redirects on successful add, renders view otherwise.
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Admin
-     * @throws \Cake\Network\Exception\InternalErrorException When save fails.
-     * @throws \Cake\Network\Exception\MethodNotAllowedException When invalid method is used.
+     * @return \Cake\Http\Response|void Redirects on successful add, renders view otherwise.
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Admin
+     * @throws \Cake\Http\Exception\InternalErrorException When save fails.
+     * @throws \Cake\Http\Exception\MethodNotAllowedException When invalid method is used.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When Rules record not found.
      */
     public function delete($instanceId = null)
@@ -111,8 +111,8 @@ class RulesController extends AppController
             throw new ForbiddenException(__('Not permitted to delete rules for this Choice.'));
         }
         
-        //pr($this->request->data);
-        $rule = $this->Rules->get($this->request->data['id'], [
+        //pr($this->request->getData());
+        $rule = $this->Rules->get($this->request->getData()['id'], [
             'contain' => 'ChoosingInstances'
         ]);
         

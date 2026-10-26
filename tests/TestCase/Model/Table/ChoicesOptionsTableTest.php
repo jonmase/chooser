@@ -56,7 +56,7 @@ class ChoicesOptionsTableTest extends TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
         $config = TableRegistry::exists('ChoicesOptions') ? [] : ['className' => 'App\Model\Table\ChoicesOptionsTable'];
@@ -68,7 +68,7 @@ class ChoicesOptionsTableTest extends TestCase
      *
      * @return void
      */
-    public function tearDown()
+    public function tearDown(): void
     {
         unset($this->ChoicesOptions);
 

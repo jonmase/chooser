@@ -64,7 +64,7 @@ class ChoicesUsersTableTest extends TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
         $config = TableRegistry::exists('ChoicesUsers') ? [] : ['className' => 'App\Model\Table\ChoicesUsersTable'];
@@ -76,7 +76,7 @@ class ChoicesUsersTableTest extends TestCase
      *
      * @return void
      */
-    public function tearDown()
+    public function tearDown(): void
     {
         unset($this->ChoicesUsers);
 

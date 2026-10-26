@@ -2,7 +2,7 @@
 namespace App\Controller;
 
 use App\Controller\AppController;
-use Cake\Network\Exception\InternalErrorException;
+use Cake\Http\Exception\InternalErrorException;
 
 /**
  * Profiles Controller
@@ -15,7 +15,7 @@ class ProfilesController extends AppController
      * View method
      *
      * @param string|null $choiceId Choice id.
-     * @return \Cake\Network\Response|null
+     * @return \Cake\Http\Response|null
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
     public function view($choiceId = null)
@@ -45,18 +45,19 @@ class ProfilesController extends AppController
      * save method
      *
      * @param string|null $id Profile id.
-     * @return \Cake\Network\Response|void Redirects on successful edit, renders view otherwise.
+     * @return \Cake\Http\Response|void Redirects on successful edit, renders view otherwise.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
     public function save()
     {
         $this->request->allowMethod(['patch', 'post', 'put']);
 
-        $this->request->data['user_id'] = $this->Auth->user('id');
+        $data = $this->request->getData();
+        $data['user_id'] = $this->Auth->user('id');
         $profile = $this->Profiles->findProfileByUserId($this->Auth->user('id'));
         
         if(empty($profile)) {
-            $profile = $this->Profiles->newEntity($this->request->data);
+            $profile = $this->Profiles->newEntity($data);
         }
         else {
             //Save existing profile as revision
@@ -77,7 +78,7 @@ class ProfilesController extends AppController
             }
             
             //Merge the request data into the existing profile
-            $profile = $this->Profiles->patchEntity($profile, $this->request->data);
+            $profile = $this->Profiles->patchEntity($profile, $data);
         }
         //pr($profile);
         //exit;

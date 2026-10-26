@@ -24,14 +24,10 @@ if (php_sapi_name() === 'cli-server') {
         return false;
     }
 }
-require dirname(__DIR__) . '/config/bootstrap.php';
+require dirname(__DIR__) . '/vendor/autoload.php';
 
-use Cake\Network\Request;
-use Cake\Network\Response;
-use Cake\Routing\DispatcherFactory;
+use App\Application;
+use Cake\Http\Server;
 
-$dispatcher = DispatcherFactory::create();
-$dispatcher->dispatch(
-    Request::createFromGlobals(),
-    new Response()
-);
+$server = new Server(new Application(dirname(__DIR__) . '/config'));
+$server->emit($server->run());

@@ -2,8 +2,8 @@
 namespace App\Controller;
 
 use App\Controller\AppController;
-use Cake\Network\Exception\ForbiddenException;
-use Cake\Network\Exception\InternalErrorException;
+use Cake\Http\Exception\ForbiddenException;
+use Cake\Http\Exception\InternalErrorException;
 
 /**
  * ChoosingInstances Controller
@@ -17,7 +17,7 @@ class ChoosingInstancesController extends AppController
      * Archive method
      * Displays the archive of previous choosing instances
      *
-     * @return \Cake\Network\Response|null
+     * @return \Cake\Http\Response|null
      */
     /*public function archive()
     {
@@ -34,8 +34,8 @@ class ChoosingInstancesController extends AppController
      * View method
      *
      * @param string|null $id Choosing Instance id.
-     * @return \Cake\Network\Response|null
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Admin
+     * @return \Cake\Http\Response|null
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Admin
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
     public function view()
@@ -59,8 +59,8 @@ class ChoosingInstancesController extends AppController
      * getActive method
      *
      * @param string|null $id Choosing Instance id.
-     * @return \Cake\Network\Response|null
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not a Viewer
+     * @return \Cake\Http\Response|null
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not a Viewer
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
     public function getActive($action = 'view')
@@ -150,10 +150,10 @@ class ChoosingInstancesController extends AppController
     /**
      * Save method
      *
-     * @return \Cake\Network\Response|void Redirects on successful add, renders view otherwise.
-     * @throws \Cake\Network\Exception\ForbiddenException If user is not an Admin
-     * @throws \Cake\Network\Exception\InternalErrorException When save fails.
-     * @throws \Cake\Network\Exception\MethodNotAllowedException When invalid method is used.
+     * @return \Cake\Http\Response|void Redirects on successful add, renders view otherwise.
+     * @throws \Cake\Http\Exception\ForbiddenException If user is not an Admin
+     * @throws \Cake\Http\Exception\InternalErrorException When save fails.
+     * @throws \Cake\Http\Exception\MethodNotAllowedException When invalid method is used.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When instance record not found.
      */
     public function save()
@@ -171,7 +171,7 @@ class ChoosingInstancesController extends AppController
         }
         
         //Process the data
-        $data = $this->ChoosingInstances->processForSave($this->request->data);
+        $data = $this->ChoosingInstances->processForSave($this->request->getData());
         $data['active'] = true;
         $data['choice_id'] = $choiceId;
         
