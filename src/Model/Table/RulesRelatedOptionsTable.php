@@ -27,9 +27,9 @@ class RulesRelatedOptionsTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('rules_related_options');
-        $this->displayField('id');
-        $this->primaryKey('id');
+        $this->setTable('rules_related_options');
+        $this->setDisplayField('id');
+        $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
 

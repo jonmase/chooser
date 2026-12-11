@@ -2,7 +2,6 @@
 namespace App\Test\TestCase\Model\Table;
 
 use App\Model\Table\ExtraFieldOptionsTable;
-use Cake\ORM\TableRegistry;
 use Cake\TestSuite\TestCase;
 
 /**
@@ -55,8 +54,8 @@ class ExtraFieldOptionsTableTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $config = TableRegistry::exists('ExtraFieldOptions') ? [] : ['className' => 'App\Model\Table\ExtraFieldOptionsTable'];
-        $this->ExtraFieldOptions = TableRegistry::get('ExtraFieldOptions', $config);
+        $config = $this->getTableLocator()->exists('ExtraFieldOptions') ? [] : ['className' => 'App\Model\Table\ExtraFieldOptionsTable'];
+        $this->ExtraFieldOptions = $this->getTableLocator()->get('ExtraFieldOptions', $config);
     }
 
     /**

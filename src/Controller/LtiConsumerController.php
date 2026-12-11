@@ -31,9 +31,9 @@ class LtiConsumerController extends AppController
         $this->loadComponent('Redirection');
     }
 
-	public function beforeFilter(\Cake\Event\EventInterface $event) {
+	public function beforeFilter(\Cake\Event\EventInterface $event): void {
         parent::beforeFilter($event);
-		$this->Auth->allow('launch');
+        $this->Authentication->allowUnauthenticated(['launch']);
 	}
 	
     /**
@@ -47,8 +47,12 @@ class LtiConsumerController extends AppController
      * @throws \Cake\Datasource\Exception\MethodNotAllowedException When invalid method is used.
      */
     public function launch() {
-        $this->request->allowMethod(['post']);
         $this->autoRender = false;
+        if(!isset($_REQUEST['lti_message_type']) || !isset($_REQUEST['oauth_consumer_key'])) {
+            return $this->redirect('/pages/home');
+        }
+
+        $this->request->allowMethod(['post']);
         if(isset($_REQUEST['lti_message_type']) && isset($_REQUEST['oauth_consumer_key'])) {	//Is this an LTI request
             //lis_result_sourcedid is not sent by Canvas, but is required for the LTI_Tool_Provider to save the user
             //Use the lis_person_sourcedid as the lis_result_sourcedid
@@ -56,7 +60,7 @@ class LtiConsumerController extends AppController
                 $_POST['lis_result_sourcedid'] = $_POST['lis_person_sourcedid'];
             }
 			//require_once(ROOT . DS . 'vendor' . DS  . 'adurolms' . DS  . 'lti-tool-provider' . DS . 'LTI_Tool_Provider.php');	//Load the LTI class
-			require_once(ROOT . DS . 'vendor' . DS  . 'lti-tool-provider' . DS . 'LTI_Tool_Provider.php');	//Load the LTI class
+			require_once(ROOT . DS . 'vendor' . DS  . 'adurolms' . DS  . 'lti-tool-provider' . DS . 'LTI_Tool_Provider.php');	//Load the LTI class
             
             //Connect to the database using the LTI data connector (not the Cake way!)
             //TODO: Could we do this in a more Cakey way?
@@ -92,7 +96,7 @@ class LtiConsumerController extends AppController
                 //}
                 
                 //Add the tool to the session
-                $session = $this->request->session();
+                $session = $this->request->getSession();
                 $session->write('tool', $tool);
                 
                 //Register the user
@@ -100,7 +104,7 @@ class LtiConsumerController extends AppController
 				
                 if($user = $this->LtiConsumer->LtiContext->LtiUser->LtiUserUsers->Users->register($tool)) {
                     //Log the user in
-                    $this->Auth->setUser($user->toArray());
+                    $this->Authentication->setIdentity($user->toArray());
                     
                     //Look up whether there is a Choice already linked with this Context
                     $choiceContext = $this->LtiConsumer->LtiContext->ChoicesLtiContext->getContextChoice($tool);

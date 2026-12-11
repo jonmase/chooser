@@ -26,9 +26,9 @@ class LtiUserTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('lti_user');
-        $this->displayField('consumer_key');
-        $this->primaryKey(['consumer_key', 'context_id', 'user_id']);
+        $this->setTable('lti_user');
+        $this->setDisplayField('consumer_key');
+        $this->setPrimaryKey(['consumer_key', 'context_id', 'user_id']);
 
         $this->addBehavior('Timestamp');
 

@@ -2,7 +2,6 @@
 namespace App\Test\TestCase\Model\Table;
 
 use App\Model\Table\ProfilesTable;
-use Cake\ORM\TableRegistry;
 use Cake\TestSuite\TestCase;
 
 /**
@@ -49,8 +48,8 @@ class ProfilesTableTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $config = TableRegistry::exists('Profiles') ? [] : ['className' => 'App\Model\Table\ProfilesTable'];
-        $this->Profiles = TableRegistry::get('Profiles', $config);
+        $config = $this->getTableLocator()->exists('Profiles') ? [] : ['className' => 'App\Model\Table\ProfilesTable'];
+        $this->Profiles = $this->getTableLocator()->get('Profiles', $config);
     }
 
     /**

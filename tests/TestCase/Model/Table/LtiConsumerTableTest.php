@@ -2,7 +2,6 @@
 namespace App\Test\TestCase\Model\Table;
 
 use App\Model\Table\LtiConsumerTable;
-use Cake\ORM\TableRegistry;
 use Cake\TestSuite\TestCase;
 
 /**
@@ -35,8 +34,8 @@ class LtiConsumerTableTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $config = TableRegistry::exists('LtiConsumer') ? [] : ['className' => 'App\Model\Table\LtiConsumerTable'];
-        $this->LtiConsumer = TableRegistry::get('LtiConsumer', $config);
+        $config = $this->getTableLocator()->exists('LtiConsumer') ? [] : ['className' => 'App\Model\Table\LtiConsumerTable'];
+        $this->LtiConsumer = $this->getTableLocator()->get('LtiConsumer', $config);
     }
 
     /**

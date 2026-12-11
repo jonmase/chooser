@@ -22,11 +22,11 @@ class ProfilesController extends AppController
     {
         $choice = $this->Profiles->Users->Choices->get($choiceId);
 
-        $profile = $this->Profiles->findProfileByUserId($this->Auth->user('id'));
+        $profile = $this->Profiles->findProfileByUserId($this->Authentication->getIdentity()?->get('id'));
         
         //If profile is empty, get whatever info we have from the users table
         if(empty($profile)) {
-            $user = $this->Auth->user();
+            $user = $this->Authentication->getIdentity()?->getOriginalData();
             $profile = [
                 'user_id' => $user['id'],
                 'firstname' => $user['firstname'],
@@ -36,7 +36,7 @@ class ProfilesController extends AppController
         }
 
         //Get the sections to show in the menu  bar
-        $sections = $this->Profiles->Users->Choices->getDashboardSectionsForUser($choiceId, $this->Auth->user('id'), $tool);
+        $sections = $this->Profiles->Users->Choices->getDashboardSectionsForUser($choiceId, $this->Authentication->getIdentity()?->get('id'), $tool);
 
         $this->set(compact('choice', 'profile', 'sections'));
     }
@@ -53,8 +53,8 @@ class ProfilesController extends AppController
         $this->request->allowMethod(['patch', 'post', 'put']);
 
         $data = $this->request->getData();
-        $data['user_id'] = $this->Auth->user('id');
-        $profile = $this->Profiles->findProfileByUserId($this->Auth->user('id'));
+        $data['user_id'] = $this->Authentication->getIdentity()?->get('id');
+        $profile = $this->Profiles->findProfileByUserId($this->Authentication->getIdentity()?->get('id'));
         
         if(empty($profile)) {
             $profile = $this->Profiles->newEntity($data);

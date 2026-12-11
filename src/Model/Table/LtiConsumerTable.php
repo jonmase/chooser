@@ -25,9 +25,9 @@ class LtiConsumerTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('lti_consumer');
-        $this->displayField('name');
-        $this->primaryKey('consumer_key');
+        $this->setTable('lti_consumer');
+        $this->setDisplayField('name');
+        $this->setPrimaryKey('consumer_key');
 
         $this->addBehavior('Timestamp');
         

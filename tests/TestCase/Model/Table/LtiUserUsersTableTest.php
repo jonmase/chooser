@@ -2,7 +2,6 @@
 namespace App\Test\TestCase\Model\Table;
 
 use App\Model\Table\LtiUserUsersTable;
-use Cake\ORM\TableRegistry;
 use Cake\TestSuite\TestCase;
 
 /**
@@ -41,8 +40,8 @@ class LtiUserUsersTableTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $config = TableRegistry::exists('LtiUserUsers') ? [] : ['className' => 'App\Model\Table\LtiUserUsersTable'];
-        $this->LtiUserUsers = TableRegistry::get('LtiUserUsers', $config);
+        $config = $this->getTableLocator()->exists('LtiUserUsers') ? [] : ['className' => 'App\Model\Table\LtiUserUsersTable'];
+        $this->LtiUserUsers = $this->getTableLocator()->get('LtiUserUsers', $config);
     }
 
     /**

@@ -2,7 +2,6 @@
 namespace App\Test\TestCase\Model\Table;
 
 use App\Model\Table\RulesRelatedCategoriesTable;
-use Cake\ORM\TableRegistry;
 use Cake\TestSuite\TestCase;
 
 /**
@@ -64,8 +63,8 @@ class RulesRelatedCategoriesTableTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $config = TableRegistry::exists('RulesRelatedCategories') ? [] : ['className' => 'App\Model\Table\RulesRelatedCategoriesTable'];
-        $this->RulesRelatedCategories = TableRegistry::get('RulesRelatedCategories', $config);
+        $config = $this->getTableLocator()->exists('RulesRelatedCategories') ? [] : ['className' => 'App\Model\Table\RulesRelatedCategoriesTable'];
+        $this->RulesRelatedCategories = $this->getTableLocator()->get('RulesRelatedCategories', $config);
     }
 
     /**

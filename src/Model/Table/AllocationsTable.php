@@ -26,9 +26,9 @@ class AllocationsTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('allocations');
-        $this->displayField('id');
-        $this->primaryKey('id');
+        $this->setTable('allocations');
+        $this->setDisplayField('id');
+        $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
 

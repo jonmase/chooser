@@ -17,11 +17,11 @@ use Cake\I18n\Time;
  */
 class OptionsTable extends Table
 {
-    protected $_optionsTableProperties = ['code', 'title', 'description'];
-    protected $_choicesOptionsTableProperties = ['min_places', 'max_places', 'points'];
+    protected array $_optionsTableProperties = ['code', 'title', 'description'];
+    protected array $_choicesOptionsTableProperties = ['min_places', 'max_places', 'points'];
     //Sort by code then title - further sorting will be done on frontend
-    protected $_sortOrderCode = ['Options.code' => 'ASC', 'Options.title' => 'ASC'];
-    protected $_sortOrderTitle = ['Options.title' => 'ASC'];
+    protected array $_sortOrderCode = ['Options.code' => 'ASC', 'Options.title' => 'ASC'];
+    protected array $_sortOrderTitle = ['Options.title' => 'ASC'];
     /**
      * Initialize method
      *
@@ -32,9 +32,9 @@ class OptionsTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('options');
-        $this->displayField('title');
-        $this->primaryKey('id');
+        $this->setTable('options');
+        $this->setDisplayField('title');
+        $this->setPrimaryKey('id');
         
         $this->addBehavior('Datetime');
 

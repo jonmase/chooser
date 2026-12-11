@@ -2,7 +2,6 @@
 namespace App\Test\TestCase\Model\Table;
 
 use App\Model\Table\AllocationsTable;
-use Cake\ORM\TableRegistry;
 use Cake\TestSuite\TestCase;
 
 /**
@@ -67,8 +66,8 @@ class AllocationsTableTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $config = TableRegistry::exists('Allocations') ? [] : ['className' => 'App\Model\Table\AllocationsTable'];
-        $this->Allocations = TableRegistry::get('Allocations', $config);
+        $config = $this->getTableLocator()->exists('Allocations') ? [] : ['className' => 'App\Model\Table\AllocationsTable'];
+        $this->Allocations = $this->getTableLocator()->get('Allocations', $config);
     }
 
     /**

@@ -40,28 +40,12 @@ class AppController extends Controller
     {
         parent::initialize();
 
-        $this->loadComponent('RequestHandler');
         $this->loadComponent('Flash');
         $this->loadComponent('SessionData');
-		
-        $this->loadComponent('Auth', [
-			'loginAction' => [
-				'controller' => 'Users',
-				'action' => 'forbidden',
-			],
-			'loginRedirect' => [
-				'controller' => 'Choices',
-				'action' => 'view'
-			],
-			'logoutRedirect' => [
-				'controller' => 'Pages',
-				'action' => 'display',
-				'home'
-			]
-		]);
+		$this->loadComponent('Authentication.Authentication');
     }
 
-	public function beforeFilter(\Cake\Event\EventInterface $event) {
+	public function beforeFilter(\Cake\Event\EventInterface $event): void {
 		$maintenance = 0;
         if($maintenance && $this->name !== 'Pages') {
 			$this->redirect('/maintenance');
@@ -74,10 +58,10 @@ class AppController extends Controller
      * @param \Cake\Event\EventInterface $event The beforeRender event.
      * @return void
      */
-    public function beforeRender(\Cake\Event\EventInterface $event)
+    public function beforeRender(\Cake\Event\EventInterface $event): void
     {
-        if (!array_key_exists('_serialize', $this->viewVars) &&
-            in_array($this->response->type(), ['application/json', 'application/xml'])
+        if (!array_key_exists('_serialize', $this->viewBuilder()->getVars()) &&
+            in_array($this->response->getType(), ['application/json', 'application/xml'], true)
         ) {
             $this->set('_serialize', true);
         }

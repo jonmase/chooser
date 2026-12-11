@@ -2,7 +2,6 @@
 namespace App\Test\TestCase\Model\Table;
 
 use App\Model\Table\RulesRelatedOptionsTable;
-use Cake\ORM\TableRegistry;
 use Cake\TestSuite\TestCase;
 
 /**
@@ -64,8 +63,8 @@ class RulesRelatedOptionsTableTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $config = TableRegistry::exists('RulesRelatedOptions') ? [] : ['className' => 'App\Model\Table\RulesRelatedOptionsTable'];
-        $this->RulesRelatedOptions = TableRegistry::get('RulesRelatedOptions', $config);
+        $config = $this->getTableLocator()->exists('RulesRelatedOptions') ? [] : ['className' => 'App\Model\Table\RulesRelatedOptionsTable'];
+        $this->RulesRelatedOptions = $this->getTableLocator()->get('RulesRelatedOptions', $config);
     }
 
     /**

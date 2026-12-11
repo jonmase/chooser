@@ -3,6 +3,10 @@ declare(strict_types=1);
 
 namespace App;
 
+use Authentication\AuthenticationService;
+use Authentication\AuthenticationServiceInterface;
+use Authentication\AuthenticationServiceProviderInterface;
+use Authentication\Middleware\AuthenticationMiddleware;
 use Cake\Core\Configure;
 use Cake\Error\Middleware\ErrorHandlerMiddleware;
 use Cake\Http\BaseApplication;
@@ -10,11 +14,12 @@ use Cake\Http\Middleware\BodyParserMiddleware;
 use Cake\Http\MiddlewareQueue;
 use Cake\Routing\Middleware\AssetMiddleware;
 use Cake\Routing\Middleware\RoutingMiddleware;
+use Psr\Http\Message\ServerRequestInterface;
 
 /**
  * Application setup class.
  */
-class Application extends BaseApplication
+class Application extends BaseApplication implements AuthenticationServiceProviderInterface
 {
     /**
      * Load application configuration and plugins.
@@ -27,6 +32,8 @@ class Application extends BaseApplication
             $this->addOptionalPlugin('Bake');
             $this->addPlugin('Migrations');
         }
+
+        $this->addPlugin('Authentication');
 
         if (Configure::read('debug')) {
             $this->addPlugin('DebugKit');
@@ -44,8 +51,27 @@ class Application extends BaseApplication
                 'cacheTime' => Configure::read('Asset.cacheTime'),
             ]))
             ->add(new RoutingMiddleware($this))
-            ->add(new BodyParserMiddleware());
+            ->add(new BodyParserMiddleware())
+            ->add(new AuthenticationMiddleware($this));
 
         return $middlewareQueue;
+    }
+
+    public function getAuthenticationService(ServerRequestInterface $request): AuthenticationServiceInterface
+    {
+        $service = new AuthenticationService([
+            'unauthenticatedRedirect' => [
+                'prefix' => false,
+                'plugin' => false,
+                'controller' => 'Users',
+                'action' => 'forbidden',
+            ],
+            'queryParam' => null,
+        ]);
+        $service->loadAuthenticator('Authentication.Session', [
+            'sessionKey' => 'Auth.User',
+        ]);
+
+        return $service;
     }
 }

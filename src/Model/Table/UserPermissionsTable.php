@@ -26,9 +26,9 @@ class UserPermissionsTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('user_permissions');
-        $this->displayField('id');
-        $this->primaryKey('id');
+        $this->setTable('user_permissions');
+        $this->setDisplayField('id');
+        $this->setPrimaryKey('id');
 
         $this->belongsTo('Users', [
             'foreignKey' => 'user_id',

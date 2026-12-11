@@ -2,7 +2,6 @@
 namespace App\Test\TestCase\Model\Table;
 
 use App\Model\Table\ChoicesLtiContextTable;
-use Cake\ORM\TableRegistry;
 use Cake\TestSuite\TestCase;
 
 /**
@@ -41,8 +40,8 @@ class ChoicesLtiContextTableTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $config = TableRegistry::exists('ChoicesLtiContext') ? [] : ['className' => 'App\Model\Table\ChoicesLtiContextTable'];
-        $this->ChoicesLtiContext = TableRegistry::get('ChoicesLtiContext', $config);
+        $config = $this->getTableLocator()->exists('ChoicesLtiContext') ? [] : ['className' => 'App\Model\Table\ChoicesLtiContextTable'];
+        $this->ChoicesLtiContext = $this->getTableLocator()->get('ChoicesLtiContext', $config);
     }
 
     /**

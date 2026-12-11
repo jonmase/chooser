@@ -22,6 +22,10 @@ require __DIR__ . '/paths.php';
 // Use composer to load the autoloader.
 require ROOT . DS . 'vendor' . DS . 'autoload.php';
 
+// Session data can contain LTI_Tool_Provider instances, so load the class before
+// CakePHP reads and unserializes the session on subsequent requests.
+require_once ROOT . DS . 'vendor' . DS . 'adurolms' . DS . 'lti-tool-provider' . DS . 'LTI_Tool_Provider.php';
+
 /**
  * Bootstrap CakePHP.
  *
@@ -42,9 +46,11 @@ use Cake\Cache\Cache;
 use Cake\Core\App;
 use Cake\Core\Configure;
 use Cake\Core\Configure\Engine\PhpConfig;
+use function Cake\Core\env;
 use Cake\Datasource\ConnectionManager;
 use Cake\Log\Log;
-use Cake\Mailer\Email;
+use Cake\Mailer\Mailer;
+use Cake\Mailer\TransportFactory;
 use Cake\Http\ServerRequest;
 use Cake\Routing\Router;
 use Cake\Utility\Inflector;
@@ -123,12 +129,12 @@ if (Configure::read('App.fullBaseUrl')) {
     Router::fullBaseUrl(Configure::read('App.fullBaseUrl'));
 }
 
-Cache::config(Configure::consume('Cache'));
-ConnectionManager::config(Configure::consume('Datasources'));
-Email::configTransport(Configure::consume('EmailTransport'));
-Email::config(Configure::consume('Email'));
-Log::config(Configure::consume('Log'));
-Security::salt(Configure::consume('Security.salt'));
+Cache::setConfig(Configure::consume('Cache'));
+ConnectionManager::setConfig(Configure::consume('Datasources'));
+TransportFactory::setConfig(Configure::consume('EmailTransport'));
+Mailer::setConfig(Configure::consume('Email'));
+Log::setConfig(Configure::consume('Log'));
+Security::setSalt(Configure::consume('Security.salt'));
 
 /**
  * The default crypto extension in 3.0 is OpenSSL.
@@ -167,13 +173,10 @@ ServerRequest::addDetector('tablet', function ($request) {
  * Also enable immutable time objects in the ORM.
  */
 \Cake\Database\TypeFactory::build('time')
-    ->useImmutable()
     ->useLocaleParser();
 \Cake\Database\TypeFactory::build('date')
-    ->useImmutable()
     ->useLocaleParser();
 \Cake\Database\TypeFactory::build('datetime')
-    ->useImmutable()
     ->useLocaleParser();
     
 //CHANGE THIS - Details of VLE and support team

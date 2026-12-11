@@ -24,7 +24,7 @@ class EditingInstancesController extends AppController
     {
         //Make sure the user is an Editor for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         $isEditor = $this->EditingInstances->Choices->ChoicesUsers->isEditor($choiceId, $currentUserId, $tool);
         if(empty($isEditor)) {
@@ -52,7 +52,7 @@ class EditingInstancesController extends AppController
 
         //Make sure the user is an admin for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         $isAdmin = $this->EditingInstances->Choices->ChoicesUsers->isAdmin($choiceId, $currentUserId, $tool);
         if(empty($isAdmin)) {
@@ -98,7 +98,7 @@ class EditingInstancesController extends AppController
     {
         //Make sure the user is an admin for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         $isAdmin = $this->EditingInstances->Choices->ChoicesUsers->isAdmin($choiceId, $currentUserId, $tool);
         if(empty($isAdmin)) {
@@ -106,7 +106,7 @@ class EditingInstancesController extends AppController
         }
         
         $choice = $this->EditingInstances->Choices->get($choiceId);
-        $sections = $this->EditingInstances->Choices->getDashboardSectionsForUser($choiceId, $this->Auth->user('id'));
+        $sections = $this->EditingInstances->Choices->getDashboardSectionsForUser($choiceId, $this->Authentication->getIdentity()?->get('id'));
 
         $this->set(compact('choice', 'sections'));
     }

@@ -26,9 +26,9 @@ class RulesTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('rules');
-        $this->displayField('name');
-        $this->primaryKey('id');
+        $this->setTable('rules');
+        $this->setDisplayField('name');
+        $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
 

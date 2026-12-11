@@ -14,8 +14,8 @@ use Cake\Validation\Validator;
  */
 class EditingInstancesTable extends Table
 {
-    protected $_datetimeFields = ['opens', 'deadline', 'approval_deadline'];
-    protected $_boolFields = ['approval_required', 'student_defined', 'notify_open', 'notify_deadline', 'notify_submission', 'notify_approval_needed', 'notify_approval_given', 'notify_approval_rejected'];
+    protected array $_datetimeFields = ['opens', 'deadline', 'approval_deadline'];
+    protected array $_boolFields = ['approval_required', 'student_defined', 'notify_open', 'notify_deadline', 'notify_submission', 'notify_approval_needed', 'notify_approval_given', 'notify_approval_rejected'];
 
     /**
      * Initialize method
@@ -27,9 +27,9 @@ class EditingInstancesTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('editing_instances');
-        $this->displayField('id');
-        $this->primaryKey('id');
+        $this->setTable('editing_instances');
+        $this->setDisplayField('id');
+        $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
         $this->addBehavior('Datetime');

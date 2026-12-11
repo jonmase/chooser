@@ -27,9 +27,9 @@ class ShortlistedOptionsTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('shortlisted_options');
-        $this->displayField('id');
-        $this->primaryKey('id');
+        $this->setTable('shortlisted_options');
+        $this->setDisplayField('id');
+        $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
 

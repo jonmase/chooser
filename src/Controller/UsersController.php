@@ -21,7 +21,8 @@ class UsersController extends AppController
      */
     public function forbidden()
     {
-		throw new ForbiddenException('Access Denied');
+		//pr("hello"); exit;
+        throw new ForbiddenException('Access Denied');
     }
     
     /**
@@ -37,7 +38,7 @@ class UsersController extends AppController
     {
         //Make sure the user is an admin for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
 
         $isAdmin = $this->Users->ChoicesUsers->isAdmin($choiceId, $currentUserId, $tool);
@@ -65,7 +66,7 @@ class UsersController extends AppController
     {
         //Make sure the user is an admin for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         
         $isAdmin = $this->Users->ChoicesUsers->isAdmin($choiceId, $currentUserId, $tool);
@@ -112,7 +113,7 @@ class UsersController extends AppController
         
         //Make sure the user is an admin for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         
         $isAdmin = $this->Users->ChoicesUsers->isAdmin($choiceId, $currentUserId, $tool);
@@ -166,7 +167,7 @@ class UsersController extends AppController
         
         //Make sure the user is an admin for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         
         $isAdmin = $this->Users->ChoicesUsers->isAdmin($choiceId, $currentUserId, $tool);
@@ -209,14 +210,14 @@ class UsersController extends AppController
                 
                 //If we don't have a user yet, create one from the username in the request data
                 if(empty($user)) {
-                    $user = $this->Users->newEntity();
+                    $user = $this->Users->newEntity([]);
                     $user->username = strtolower($userData['username']);
                 }
                 
                 //If user->choices is empty, user is not already associated with this choice
                 if(empty($user->choices)) {
                     $choice = $this->Users->Choices->get($choiceId, ['fields' => ['id']]);
-                    $choice->_joinData = $this->Users->ChoicesUsers->newEntity();
+                    $choice->_joinData = $this->Users->ChoicesUsers->newEntity([]);
                 }
                 else {
                     $choice = $user->choices[0];
@@ -277,7 +278,7 @@ class UsersController extends AppController
         
         //Make sure the user is an admin for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         
         $isAdmin = $this->Users->ChoicesUsers->isAdmin($choiceId, $currentUserId, $tool);
@@ -312,7 +313,7 @@ class UsersController extends AppController
         $this->viewBuilder()->layout('ajax');
         
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         
         //Make sure the user is an admin for this Choice
@@ -416,7 +417,7 @@ class UsersController extends AppController
         }
         
         //Make sure the user is an admin for this Choice
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         
         $isAdmin = $this->Users->ChoicesUsers->isAdmin($choiceId, $currentUserId, $tool);

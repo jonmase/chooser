@@ -2,7 +2,6 @@
 namespace App\Test\TestCase\Model\Table;
 
 use App\Model\Table\ExtraFieldsTable;
-use Cake\ORM\TableRegistry;
 use Cake\TestSuite\TestCase;
 
 /**
@@ -55,8 +54,8 @@ class ExtraFieldsTableTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $config = TableRegistry::exists('ExtraFields') ? [] : ['className' => 'App\Model\Table\ExtraFieldsTable'];
-        $this->ExtraFields = TableRegistry::get('ExtraFields', $config);
+        $config = $this->getTableLocator()->exists('ExtraFields') ? [] : ['className' => 'App\Model\Table\ExtraFieldsTable'];
+        $this->ExtraFields = $this->getTableLocator()->get('ExtraFields', $config);
     }
 
     /**

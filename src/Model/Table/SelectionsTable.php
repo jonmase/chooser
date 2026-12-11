@@ -29,9 +29,9 @@ class SelectionsTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('selections');
-        $this->displayField('id');
-        $this->primaryKey('id');
+        $this->setTable('selections');
+        $this->setDisplayField('id');
+        $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
         $this->addBehavior('Datetime');
@@ -317,7 +317,7 @@ class SelectionsTable extends Table
             'order' => ['Selections.modified' => 'DESC']
         ]);
         
-        if(!$selectionsQuery->isEmpty()) {
+        if(!$selectionsQuery->all()->isEmpty()) {
             $selections = $selectionsQuery->toArray();
             
             //Array for basic statistics on the results

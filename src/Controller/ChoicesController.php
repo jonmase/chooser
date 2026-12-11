@@ -38,7 +38,7 @@ class ChoicesController extends AppController
      */
     public function add()
     {
-        $session = $this->request->session();
+        $session = $this->request->getSession();
         
         // Get the tool from the session
         $tool = $this->SessionData->getLtiTool();
@@ -61,7 +61,7 @@ class ChoicesController extends AppController
             //Associate the new Choice with the current user, with Admin permissions
             $data['users'] = [
                 [
-                    'id' => $this->Auth->user('id'),
+                    'id' => $this->Authentication->getIdentity()?->get('id'),
                     '_joinData' => ['admin' => true],
                 ]
             ];
@@ -91,7 +91,7 @@ class ChoicesController extends AppController
         }
         
         //Get the existing Choices that this user has Admin rights on
-        $choices = $this->Choices->getChoices($this->Auth->user('id'), 'admin');
+        $choices = $this->Choices->getChoices($this->Authentication->getIdentity()?->get('id'), 'admin');
         $this->set(compact('choices'));
     }
 
@@ -106,7 +106,7 @@ class ChoicesController extends AppController
     {
         //Make sure the user has permissions beyond viewer for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $userId = $this->Auth->user('id');
+        $userId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         if(!$this->Choices->ChoicesUsers->isMoreThanViewer($choiceId, $userId, $tool)) {
             //If user is only viewer, redirect to the view page
@@ -133,7 +133,7 @@ class ChoicesController extends AppController
     public function form() {
         //Make sure the user is an admin for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $userId = $this->Auth->user('id');
+        $userId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         $isAdmin = $this->Choices->ChoicesUsers->isAdmin($choiceId, $userId, $tool);
         if(!$isAdmin) {
@@ -166,7 +166,7 @@ class ChoicesController extends AppController
         
         //Make sure the user is an admin for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $userId = $this->Auth->user('id');
+        $userId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         $isAdmin = $this->Choices->ChoicesUsers->isAdmin($choiceId, $userId, $tool);
         if(!$isAdmin) {
@@ -223,7 +223,7 @@ class ChoicesController extends AppController
             //Save everything
             if($this->Choices->ChoicesLtiContext->save($choiceContext)) {
                 //Add the choice to the session
-                $this->request->session()->write('choiceId', $choiceContext->choice_id);
+                $this->request->getSession()->write('choiceId', $choiceContext->choice_id);
                 
                 //Redirect to the Choice
                 $this->redirect(['controller' => 'choices', 'action' => 'dashboard']);
@@ -247,7 +247,7 @@ class ChoicesController extends AppController
     {
         //Make sure the user is an admin for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         $isAdmin = $this->Choices->ChoicesUsers->isAdmin($choiceId, $currentUserId, $tool);
         if(empty($isAdmin)) {
@@ -302,7 +302,7 @@ class ChoicesController extends AppController
             }
         }
         else {
-            $sections = $this->Choices->getDashboardSectionsForUser($choiceId, $this->Auth->user('id'));
+            $sections = $this->Choices->getDashboardSectionsForUser($choiceId, $this->Authentication->getIdentity()?->get('id'));
 
             $this->set(compact('choice', 'sections'));
         }

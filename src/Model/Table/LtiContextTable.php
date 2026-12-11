@@ -27,9 +27,9 @@ class LtiContextTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('lti_context');
-        $this->displayField('title');
-        $this->primaryKey(['consumer_key', 'context_id']);
+        $this->setTable('lti_context');
+        $this->setDisplayField('title');
+        $this->setPrimaryKey(['consumer_key', 'context_id']);
 
         $this->addBehavior('Timestamp');
 

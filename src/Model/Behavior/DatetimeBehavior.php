@@ -5,9 +5,9 @@ use Cake\ORM\Behavior;
 use Cake\I18n\Time;
 
 class DatetimeBehavior extends Behavior {
-    protected $_yearFormat = 'yyyy';
+    protected string $_yearFormat = 'yyyy';
     
-    protected $_defaultConfig = [
+    protected array $_defaultConfig = [
         'datepickerFormat' => 'D M d Y H:i+',
         'createSimpleDateFormat' => 'Y-m-d',
         'createSimpleTimeFormat' => 'H:i',

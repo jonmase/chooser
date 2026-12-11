@@ -2,7 +2,6 @@
 namespace App\Test\TestCase\Model\Table;
 
 use App\Model\Table\ChoicesUsersTable;
-use Cake\ORM\TableRegistry;
 use Cake\TestSuite\TestCase;
 
 /**
@@ -67,8 +66,8 @@ class ChoicesUsersTableTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $config = TableRegistry::exists('ChoicesUsers') ? [] : ['className' => 'App\Model\Table\ChoicesUsersTable'];
-        $this->ChoicesUsers = TableRegistry::get('ChoicesUsers', $config);
+        $config = $this->getTableLocator()->exists('ChoicesUsers') ? [] : ['className' => 'App\Model\Table\ChoicesUsersTable'];
+        $this->ChoicesUsers = $this->getTableLocator()->get('ChoicesUsers', $config);
     }
 
     /**

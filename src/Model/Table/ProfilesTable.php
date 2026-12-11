@@ -25,9 +25,9 @@ class ProfilesTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('profiles');
-        $this->displayField('title');
-        $this->primaryKey('id');
+        $this->setTable('profiles');
+        $this->setDisplayField('title');
+        $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
 

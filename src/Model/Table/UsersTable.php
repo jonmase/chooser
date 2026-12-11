@@ -37,9 +37,9 @@ class UsersTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('users');
-        $this->displayField('id');
-        $this->primaryKey('id');
+        $this->setTable('users');
+        $this->setDisplayField('id');
+        $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
 
@@ -207,7 +207,7 @@ class UsersTable extends Table
             }
             else {
                 //User not in Users table, so create a new user entity
-                $user = $this->newEntity();
+                $user = $this->newEntity([]);
             }
         }
 
@@ -262,9 +262,9 @@ class UsersTable extends Table
         
         $user = $this->findAllByUsername($searchValue);
         
-        if($user->isEmpty()) {
+        if($user->all()->isEmpty()) {
             $user = $this->findByEmail($searchValue);
-            if(!$user->isEmpty()) {
+            if(!$user->all()->isEmpty()) {
                 $foundBy = 'email';
             }
         }

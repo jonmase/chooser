@@ -27,7 +27,7 @@ class ExtraFieldsController extends AppController
 
         //Make sure the user is an admin for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         
         $isAdmin = $this->ExtraFields->Choices->ChoicesUsers->isAdmin($choiceId, $currentUserId, $tool);
@@ -58,7 +58,7 @@ class ExtraFieldsController extends AppController
         
         //Make sure the user is an admin for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         
         $isAdmin = $this->ExtraFields->Choices->ChoicesUsers->isAdmin($choiceId, $currentUserId, $tool);
@@ -183,7 +183,7 @@ class ExtraFieldsController extends AppController
 
         //Make sure the user is an admin for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         
         $isAdmin = $this->ExtraFields->Choices->ChoicesUsers->isAdmin($choiceId, $currentUserId, $tool);

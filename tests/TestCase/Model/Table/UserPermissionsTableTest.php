@@ -2,7 +2,6 @@
 namespace App\Test\TestCase\Model\Table;
 
 use App\Model\Table\UserPermissionsTable;
-use Cake\ORM\TableRegistry;
 use Cake\TestSuite\TestCase;
 
 /**
@@ -53,8 +52,8 @@ class UserPermissionsTableTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $config = TableRegistry::exists('UserPermissions') ? [] : ['className' => 'App\Model\Table\UserPermissionsTable'];
-        $this->UserPermissions = TableRegistry::get('UserPermissions', $config);
+        $config = $this->getTableLocator()->exists('UserPermissions') ? [] : ['className' => 'App\Model\Table\UserPermissionsTable'];
+        $this->UserPermissions = $this->getTableLocator()->get('UserPermissions', $config);
     }
 
     /**

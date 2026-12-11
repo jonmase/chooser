@@ -26,9 +26,9 @@ class LtiUserUsersTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('lti_user_users');
-        $this->displayField('id');
-        $this->primaryKey('id');
+        $this->setTable('lti_user_users');
+        $this->setDisplayField('id');
+        $this->setPrimaryKey('id');
 
         $this->belongsTo('LtiUser', [
             'foreignKey' => ['lti_consumer_key', 'lti_context_id', 'lti_user_id'],

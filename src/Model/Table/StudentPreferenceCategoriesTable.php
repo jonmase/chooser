@@ -28,9 +28,9 @@ class StudentPreferenceCategoriesTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('student_preference_categories');
-        $this->displayField('name');
-        $this->primaryKey('id');
+        $this->setTable('student_preference_categories');
+        $this->setDisplayField('name');
+        $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
 

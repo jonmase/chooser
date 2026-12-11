@@ -22,7 +22,7 @@ class RulesController extends AppController
      //Now do this as part of getting instance
     /*public function get($choiceId = null, $instanceId = null, $action = 'settings') {
         //Make sure the user is an admin for this Choice or the Choice is visible to viewers
-        $isAdmin = $this->Rules->ChoosingInstances->Choices->ChoicesUsers->isAdmin($choiceId, $this->Auth->user('id'), $this->request->session()->read('tool'));
+        $isAdmin = $this->Rules->ChoosingInstances->Choices->ChoicesUsers->isAdmin($choiceId, $this->Authentication->getIdentity()?->get('id'), $this->request->getSession()->read('tool'));
         if(empty($isAdmin)) {
             //TODO: if(Choosing Instance is not available to viewers) {
                 throw new ForbiddenException(__('Not permitted to view rules for this Choice.'));
@@ -57,7 +57,7 @@ class RulesController extends AppController
 
         //Make sure the user is an admin for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         $isAdmin = $this->Rules->ChoosingInstances->Choices->ChoicesUsers->isAdmin($choiceId, $currentUserId, $tool);
         if(empty($isAdmin)) {
@@ -104,7 +104,7 @@ class RulesController extends AppController
         
         //Make sure the user is an admin for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         $isAdmin = $this->Rules->ChoosingInstances->Choices->ChoicesUsers->isAdmin($choiceId, $currentUserId, $tool);
         if(empty($isAdmin)) {

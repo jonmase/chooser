@@ -32,7 +32,7 @@ class ShortlistedOptionsController extends AppController
         
         //Make sure this user is allowed to view this choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         
         $isViewer = $this->ShortlistedOptions->ChoicesOptions->Choices->ChoicesUsers->isViewer($choiceId, $currentUserId, $tool);
@@ -41,7 +41,7 @@ class ShortlistedOptionsController extends AppController
         }
         
         $data = [
-            'user_id' => $this->Auth->user('id'),
+            'user_id' => $this->Authentication->getIdentity()?->get('id'),
             'choosing_instance_id' => $instanceId,
             'choices_option_id' => $choicesOptionId,
         ];
@@ -52,7 +52,7 @@ class ShortlistedOptionsController extends AppController
         ]);
         
         if($action === 'delete') {
-            if($shortlistedOptionQuery->isEmpty()) {
+            if($shortlistedOptionQuery->all()->isEmpty()) {
                 $this->set('response', 'No favourite to delete');
             }
             else {
@@ -66,7 +66,7 @@ class ShortlistedOptionsController extends AppController
             }
         }
         else {
-            if(!$shortlistedOptionQuery->isEmpty()) {
+            if(!$shortlistedOptionQuery->all()->isEmpty()) {
                 $this->set('response', 'Already a favourite');
             }
             else {

@@ -27,9 +27,9 @@ class RulesRelatedCategoriesTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('rules_related_categories');
-        $this->displayField('id');
-        $this->primaryKey('id');
+        $this->setTable('rules_related_categories');
+        $this->setDisplayField('id');
+        $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
 

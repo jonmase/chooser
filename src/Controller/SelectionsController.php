@@ -17,7 +17,7 @@ class SelectionsController extends AppController
             return [];
         }
         
-        $selection = $this->Selections->findByInstanceAndUser($instanceId, $this->Auth->user('id'));
+        $selection = $this->Selections->findByInstanceAndUser($instanceId, $this->Authentication->getIdentity()?->get('id'));
 
         $selected = [];
         if(!empty($selection)) {
@@ -46,7 +46,7 @@ class SelectionsController extends AppController
         
         //Make sure the user is a viewer for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         
         $isViewer = $this->Selections->ChoosingInstances->Choices->ChoicesUsers->isViewer($choiceId, $currentUserId, $tool);
@@ -77,7 +77,7 @@ class SelectionsController extends AppController
             
             //Get what is now the current selection for this user
             $instance = $this->Selections->ChoosingInstances->get($this->request->getData()['instance_id']); //Get the instance
-            $selections = $this->Selections->findByInstanceAndUser($instance['id'], $this->Auth->user('id'));   //Get all of the unarchived selections for this user
+            $selections = $this->Selections->findByInstanceAndUser($instance['id'], $this->Authentication->getIdentity()?->get('id'));   //Get all of the unarchived selections for this user
             
             if(!empty($selections)) {
                 $selection = array_shift($selections);
@@ -113,7 +113,7 @@ class SelectionsController extends AppController
         
         //Make sure the user is a viewer for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         
         $isViewer = $this->Selections->ChoosingInstances->Choices->ChoicesUsers->isViewer($choiceId, $currentUserId, $tool);
@@ -127,10 +127,10 @@ class SelectionsController extends AppController
         }
         
         //Get the instance, with the user's existing (unarchived) selection for this instance, if there is one
-        //$instance = $this->Selections->ChoosingInstances->getWithSelection($this->request->getData()['choosing_instance_id'], $this->request->getData()['selection']['id'], $this->Auth->user('id'));
+        //$instance = $this->Selections->ChoosingInstances->getWithSelection($this->request->getData()['choosing_instance_id'], $this->request->getData()['selection']['id'], $this->Authentication->getIdentity()?->get('id'));
         $instance = $this->Selections->ChoosingInstances->get($this->request->getData()['selection']['choosing_instance_id']);
         
-        $selection = $this->Selections->processForSave($this->request->getData(), $this->Auth->user('id'));
+        $selection = $this->Selections->processForSave($this->request->getData(), $this->Authentication->getIdentity()?->get('id'));
         //pr($selection);
         //exit;
         if ($this->Selections->save($selection, ['strategy' => 'replace'])) {
@@ -152,7 +152,7 @@ class SelectionsController extends AppController
     public function index() {
         //Make sure the user is allowed to view the results for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         
         $canViewResults = $this->Selections->ChoosingInstances->Choices->ChoicesUsers->canViewResults($choiceId, $currentUserId, $tool);
@@ -171,7 +171,7 @@ class SelectionsController extends AppController
     public function getConfirmed() {
         //Make sure the user is allowed to view the results for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         
         $isViewer = $this->Selections->ChoosingInstances->Choices->ChoicesUsers->isViewer($choiceId, $currentUserId, $tool);
@@ -197,7 +197,7 @@ class SelectionsController extends AppController
     public function getResults() {
         //Make sure the user is allowed to view the results for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         
         $canViewResults = $this->Selections->ChoosingInstances->Choices->ChoicesUsers->canViewResults($choiceId, $currentUserId, $tool);
@@ -222,7 +222,7 @@ class SelectionsController extends AppController
     public function download($type = 'student') {
         //Make sure the user is allowed to view the results for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         
         $canViewResults = $this->Selections->ChoosingInstances->Choices->ChoicesUsers->canViewResults($choiceId, $currentUserId, $tool);

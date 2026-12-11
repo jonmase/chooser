@@ -2,7 +2,6 @@
 namespace App\Test\TestCase\Model\Table;
 
 use App\Model\Table\StudentPreferenceCategoriesTable;
-use Cake\ORM\TableRegistry;
 use Cake\TestSuite\TestCase;
 
 /**
@@ -67,8 +66,8 @@ class StudentPreferenceCategoriesTableTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $config = TableRegistry::exists('StudentPreferenceCategories') ? [] : ['className' => 'App\Model\Table\StudentPreferenceCategoriesTable'];
-        $this->StudentPreferenceCategories = TableRegistry::get('StudentPreferenceCategories', $config);
+        $config = $this->getTableLocator()->exists('StudentPreferenceCategories') ? [] : ['className' => 'App\Model\Table\StudentPreferenceCategoriesTable'];
+        $this->StudentPreferenceCategories = $this->getTableLocator()->get('StudentPreferenceCategories', $config);
     }
 
     /**

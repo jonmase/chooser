@@ -60,9 +60,9 @@ class ChoicesUsersTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('choices_users');
-        $this->displayField('id');
-        $this->primaryKey('id');
+        $this->setTable('choices_users');
+        $this->setDisplayField('id');
+        $this->setPrimaryKey('id');
 
         $this->belongsTo('Choices', [
             'foreignKey' => 'choice_id',

@@ -2,7 +2,6 @@
 namespace App\Test\TestCase\Model\Table;
 
 use App\Model\Table\ShortlistedOptionsTable;
-use Cake\ORM\TableRegistry;
 use Cake\TestSuite\TestCase;
 
 /**
@@ -67,8 +66,8 @@ class ShortlistedOptionsTableTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $config = TableRegistry::exists('ShortlistedOptions') ? [] : ['className' => 'App\Model\Table\ShortlistedOptionsTable'];
-        $this->ShortlistedOptions = TableRegistry::get('ShortlistedOptions', $config);
+        $config = $this->getTableLocator()->exists('ShortlistedOptions') ? [] : ['className' => 'App\Model\Table\ShortlistedOptionsTable'];
+        $this->ShortlistedOptions = $this->getTableLocator()->get('ShortlistedOptions', $config);
     }
 
     /**

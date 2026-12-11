@@ -22,7 +22,7 @@ class OptionsController extends AppController
     public function getOptions($action = 'view', $role = null)
     {
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         
         //If action is edit...
@@ -64,7 +64,7 @@ class OptionsController extends AppController
     public function index($action = 'view')
     {
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         
         //Does the user have additional roles? I.e., should the dashboard menu be shown?
@@ -120,7 +120,7 @@ class OptionsController extends AppController
             ]);
             
             //If there is no instance set up, and user does not have any additional roles, they should not be allowed to view the options
-            if($choosingInstanceQuery->isEmpty()) {
+            if($choosingInstanceQuery->all()->isEmpty()) {
                 if(!$isMoreThanViewer) {
                     $action = 'unavailable';
                 }
@@ -177,7 +177,7 @@ class OptionsController extends AppController
         
         //Make sure the user is an editor for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         
         $isEditor = $this->Options->ChoicesOptions->Choices->ChoicesUsers->isEditor($choiceId, $currentUserId, $tool);
@@ -256,7 +256,7 @@ class OptionsController extends AppController
             //If changing status to true (or action is approve, in which case we record details of decision either way), update the choicesOption record with user and date
             $choicesOption[$statusField] = $status;
             if($status || $action === 'approve') {
-                $choicesOption[$userField] = $this->Auth->user('id');
+                $choicesOption[$userField] = $this->Authentication->getIdentity()?->get('id');
                 $choicesOption[$dateField] = Time::now();
                 
                 //If option is being rejected, also unpublish it
@@ -326,7 +326,7 @@ class OptionsController extends AppController
         
         //Make sure the user is an editor for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         
         $isAdmin = $this->Options->ChoicesOptions->Choices->ChoicesUsers->isAdmin($choiceId, $currentUserId, $tool);
@@ -363,7 +363,7 @@ class OptionsController extends AppController
             unset($requestData['choices_option_id']);
             
             //If there is no result at this point, there is no matching choicesOption record
-            if($choicesOptionsQuery->isEmpty()) {
+            if($choicesOptionsQuery->all()->isEmpty()) {
                 throw new ForbiddenException(__('No option for this Choice matching this ID.'));
             }
             
@@ -380,7 +380,7 @@ class OptionsController extends AppController
             }
             
             //If there is no result at this point, the user does not have edit rights
-            if($choicesOptionsQuery->isEmpty()) {
+            if($choicesOptionsQuery->all()->isEmpty()) {
                 throw new ForbiddenException(__('Not permitted to edit this option.'));
             }
             else {

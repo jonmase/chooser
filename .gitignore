@@ -1,4 +1,9 @@
 /vendor/*
+!/vendor/adurolms/
+/vendor/adurolms/*
+!/vendor/adurolms/lti-tool-provider/
+/vendor/adurolms/lti-tool-provider/*
+!/vendor/adurolms/lti-tool-provider/LTI_Tool_Provider.php
 /config/app.php
 /tmp/*
 /logs/*

@@ -17,8 +17,8 @@ use Cake\Validation\Validator;
  */
 class ExtraFieldsTable extends Table
 {
-    protected $_listTypes = ['radio', 'checkbox', 'dropdown'];
-    protected $_personFields = ['title', 'given_name', 'last_name', 'email', 'department', 'college'];
+    protected array $_listTypes = ['radio', 'checkbox', 'dropdown'];
+    protected array $_personFields = ['title', 'given_name', 'last_name', 'email', 'department', 'college'];
     
     /**
      * Initialize method
@@ -30,9 +30,9 @@ class ExtraFieldsTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('extra_fields');
-        $this->displayField('id');
-        $this->primaryKey('id');
+        $this->setTable('extra_fields');
+        $this->setDisplayField('id');
+        $this->setPrimaryKey('id');
 
         $this->belongsTo('Choices', [
             'foreignKey' => 'choice_id',

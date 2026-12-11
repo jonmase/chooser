@@ -2,7 +2,6 @@
 namespace App\Test\TestCase\Model\Table;
 
 use App\Model\Table\EditingInstancesTable;
-use Cake\ORM\TableRegistry;
 use Cake\TestSuite\TestCase;
 
 /**
@@ -53,8 +52,8 @@ class EditingInstancesTableTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $config = TableRegistry::exists('EditingInstances') ? [] : ['className' => 'App\Model\Table\EditingInstancesTable'];
-        $this->EditingInstances = TableRegistry::get('EditingInstances', $config);
+        $config = $this->getTableLocator()->exists('EditingInstances') ? [] : ['className' => 'App\Model\Table\EditingInstancesTable'];
+        $this->EditingInstances = $this->getTableLocator()->get('EditingInstances', $config);
     }
 
     /**

@@ -2,7 +2,6 @@
 namespace App\Test\TestCase\Model\Table;
 
 use App\Model\Table\RulesTable;
-use Cake\ORM\TableRegistry;
 use Cake\TestSuite\TestCase;
 
 /**
@@ -63,8 +62,8 @@ class RulesTableTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $config = TableRegistry::exists('Rules') ? [] : ['className' => 'App\Model\Table\RulesTable'];
-        $this->Rules = TableRegistry::get('Rules', $config);
+        $config = $this->getTableLocator()->exists('Rules') ? [] : ['className' => 'App\Model\Table\RulesTable'];
+        $this->Rules = $this->getTableLocator()->get('Rules', $config);
     }
 
     /**

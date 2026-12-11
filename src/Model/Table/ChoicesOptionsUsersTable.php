@@ -27,9 +27,9 @@ class ChoicesOptionsUsersTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('choices_options_users');
-        $this->displayField('id');
-        $this->primaryKey('id');
+        $this->setTable('choices_options_users');
+        $this->setDisplayField('id');
+        $this->setPrimaryKey('id');
 
         $this->belongsTo('ChoicesOptions', [
             'foreignKey' => 'choices_option_id',

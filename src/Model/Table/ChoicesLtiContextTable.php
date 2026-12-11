@@ -26,9 +26,9 @@ class ChoicesLtiContextTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('choices_lti_context');
-        $this->displayField('id');
-        $this->primaryKey('id');
+        $this->setTable('choices_lti_context');
+        $this->setDisplayField('id');
+        $this->setPrimaryKey('id');
 
         $this->belongsTo('LtiContext', [
             'foreignKey' => ['lti_consumer_key', 'lti_context_id'],
@@ -87,7 +87,7 @@ class ChoicesLtiContextTable extends Table
                 'lti_context_id' => $contextId,                
             ],
         ]);
-        if(!$choiceQuery->isEmpty()) {
+        if(!$choiceQuery->all()->isEmpty()) {
             return $choiceQuery->first();
         }
         else {

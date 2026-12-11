@@ -42,7 +42,7 @@ class ChoosingInstancesController extends AppController
     {
         //Make sure the user is an admin for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         $isAdmin = $this->ChoosingInstances->Choices->ChoicesUsers->isAdmin($choiceId, $currentUserId, $tool);
         if(empty($isAdmin)) {
@@ -50,7 +50,7 @@ class ChoosingInstancesController extends AppController
         }
         
         $choice = $this->ChoosingInstances->Choices->get($choiceId);
-        $sections = $this->ChoosingInstances->Choices->getDashboardSectionsForUser($choiceId, $this->Auth->user('id'));
+        $sections = $this->ChoosingInstances->Choices->getDashboardSectionsForUser($choiceId, $this->Authentication->getIdentity()?->get('id'));
 
         $this->set(compact('choice', 'sections'));
     }
@@ -68,14 +68,14 @@ class ChoosingInstancesController extends AppController
         //Make sure the user is an admin for this Choice
         //Not just for admins, needed for viewing choices as well. Can't think of any security issue here that needs admin check
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         $isViewer = $this->ChoosingInstances->Choices->ChoicesUsers->isViewer($choiceId, $currentUserId, $tool);
         if(empty($isViewer)) {
             throw new ForbiddenException(__('Not permitted to view this Choice.'));
         }
         
-        $choosingInstance = $this->ChoosingInstances->getActive($choiceId, true, $this->Auth->user('id'));
+        $choosingInstance = $this->ChoosingInstances->getActive($choiceId, true, $this->Authentication->getIdentity()?->get('id'));
         $this->set(compact('choosingInstance'));
         $serialize = ['choosingInstance'];
         
@@ -104,7 +104,7 @@ class ChoosingInstancesController extends AppController
                 }
                 
                 //Get all of the selections for this instance and user (should never be more than 2), and will have confirmed first
-                $selections = $this->ChoosingInstances->Selections->findByInstanceAndUser($choosingInstance->id, $this->Auth->user('id'));
+                $selections = $this->ChoosingInstances->Selections->findByInstanceAndUser($choosingInstance->id, $this->Authentication->getIdentity()?->get('id'));
                 
                 //If set to preferences_only, need to make sure all options are selected
                 if($choosingInstance['preferences_only']) {
@@ -163,7 +163,7 @@ class ChoosingInstancesController extends AppController
 
         //Make sure the user is an admin for this Choice
         $choiceId = $this->SessionData->getChoiceId();
-        $currentUserId = $this->Auth->user('id');
+        $currentUserId = $this->Authentication->getIdentity()?->get('id');
         $tool = $this->SessionData->getLtiTool();
         $isAdmin = $this->ChoosingInstances->Choices->ChoicesUsers->isAdmin($choiceId, $currentUserId, $tool);
         if(empty($isAdmin)) {

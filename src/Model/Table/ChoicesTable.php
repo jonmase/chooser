@@ -31,9 +31,9 @@ class ChoicesTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('choices');
-        $this->displayField('name');
-        $this->primaryKey('id');
+        $this->setTable('choices');
+        $this->setDisplayField('name');
+        $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
 
@@ -365,7 +365,7 @@ class ChoicesTable extends Table
                     
         //Work out if there is an active choosing instance
         $activeChoosingInstanceQuery = $this->ChoosingInstances->findByChoiceId($choiceId);
-        $activeChoosingInstance = !$activeChoosingInstanceQuery->isEmpty();
+        $activeChoosingInstance = !$activeChoosingInstanceQuery->all()->isEmpty();
                     
         //Set the labels for the choosing settings buttons
         if($activeChoosingInstance) {

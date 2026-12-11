@@ -29,9 +29,9 @@ class ExtraFieldOptionsTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('extra_field_options');
-        $this->displayField('id');
-        $this->primaryKey('id');
+        $this->setTable('extra_field_options');
+        $this->setDisplayField('id');
+        $this->setPrimaryKey('id');
 
         $this->belongsTo('ExtraFields', [
             'foreignKey' => 'extra_field_id',

@@ -2,7 +2,6 @@
 namespace App\Test\TestCase\Model\Table;
 
 use App\Model\Table\LtiContextTable;
-use Cake\ORM\TableRegistry;
 use Cake\TestSuite\TestCase;
 
 /**
@@ -38,8 +37,8 @@ class LtiContextTableTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $config = TableRegistry::exists('LtiContext') ? [] : ['className' => 'App\Model\Table\LtiContextTable'];
-        $this->LtiContext = TableRegistry::get('LtiContext', $config);
+        $config = $this->getTableLocator()->exists('LtiContext') ? [] : ['className' => 'App\Model\Table\LtiContextTable'];
+        $this->LtiContext = $this->getTableLocator()->get('LtiContext', $config);
     }
 
     /**

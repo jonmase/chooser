@@ -2,7 +2,6 @@
 namespace App\Test\TestCase\Model\Table;
 
 use App\Model\Table\ChoosingInstancesTable;
-use Cake\ORM\TableRegistry;
 use Cake\TestSuite\TestCase;
 
 /**
@@ -65,8 +64,8 @@ class ChoosingInstancesTableTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $config = TableRegistry::exists('ChoosingInstances') ? [] : ['className' => 'App\Model\Table\ChoosingInstancesTable'];
-        $this->ChoosingInstances = TableRegistry::get('ChoosingInstances', $config);
+        $config = $this->getTableLocator()->exists('ChoosingInstances') ? [] : ['className' => 'App\Model\Table\ChoosingInstancesTable'];
+        $this->ChoosingInstances = $this->getTableLocator()->get('ChoosingInstances', $config);
     }
 
     /**

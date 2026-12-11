@@ -32,9 +32,9 @@ class ChoicesOptionsTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('choices_options');
-        $this->displayField('id');
-        $this->primaryKey('id');
+        $this->setTable('choices_options');
+        $this->setDisplayField('id');
+        $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
 

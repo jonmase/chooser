@@ -32,17 +32,17 @@ class AjaxView extends AppView
      *
      * @var string
      */
-    public $layout = 'ajax';
+    public string $layout = 'ajax';
 
     /**
      * Initialization hook method.
      *
      * @return void
      */
-    public function initialize()
+    public function initialize(): void
     {
         parent::initialize();
 
-        $this->response->type('ajax');
+        $this->response = $this->response->withType('ajax');
     }
 }

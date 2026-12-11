@@ -2,7 +2,6 @@
 namespace App\Test\TestCase\Model\Table;
 
 use App\Model\Table\EditorPreferencesTable;
-use Cake\ORM\TableRegistry;
 use Cake\TestSuite\TestCase;
 
 /**
@@ -67,8 +66,8 @@ class EditorPreferencesTableTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $config = TableRegistry::exists('EditorPreferences') ? [] : ['className' => 'App\Model\Table\EditorPreferencesTable'];
-        $this->EditorPreferences = TableRegistry::get('EditorPreferences', $config);
+        $config = $this->getTableLocator()->exists('EditorPreferences') ? [] : ['className' => 'App\Model\Table\EditorPreferencesTable'];
+        $this->EditorPreferences = $this->getTableLocator()->get('EditorPreferences', $config);
     }
 
     /**

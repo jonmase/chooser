@@ -27,7 +27,7 @@ class LtiUser extends Entity
      *
      * @var array
      */
-    protected $_accessible = [
+    protected array $_accessible = [
         '*' => true,
         'consumer_key' => false,
         'context_id' => false,

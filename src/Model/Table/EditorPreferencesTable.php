@@ -26,9 +26,9 @@ class EditorPreferencesTable extends Table
     {
         parent::initialize($config);
 
-        $this->table('editor_preferences');
-        $this->displayField('id');
-        $this->primaryKey('id');
+        $this->setTable('editor_preferences');
+        $this->setDisplayField('id');
+        $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
 
